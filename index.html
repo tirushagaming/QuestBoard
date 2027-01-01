@@ -1,0 +1,2305 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Creative 90-day interactive study roadmap (Jan–Mar 2027) with hierarchical checkpoints, clickable 3-month calendar, daily roadmap, XP & streaks." />
+<meta name="theme-color" content="#0b0f19" />
+<title>QuestBoard 2027 · 90-Day Study Roadmap</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2306b6d4'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b0f19'/%3E%3Crect x='4' y='4' width='56' height='56' rx='13' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Cpath d='M19 33l9 9 18-20' fill='none' stroke='%2310b981' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<style>
+/* ============== DESIGN TOKENS & THEMES ============== */
+:root {
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Default: Obsidian Cyber-Glass */
+  --bg: #070b14;
+  --bg-2: #0d1323;
+  --surface: rgba(17, 24, 39, 0.72);
+  --surface-solid: #111827;
+  --surface-hover: rgba(30, 41, 59, 0.85);
+  --border: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.28);
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+  --accent: #06b6d4;
+  --accent-2: #8b5cf6;
+  --accent-glow: rgba(6, 182, 212, 0.22);
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #f43f5e;
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  --radius: 18px;
+  --radius-sm: 11px;
+  --grid-glow-1: rgba(6, 182, 212, 0.14);
+  --grid-glow-2: rgba(139, 92, 246, 0.14);
+  --grid-glow-3: rgba(245, 158, 11, 0.08);
+}
+
+[data-theme="aurora"] {
+  --bg: #051118;
+  --bg-2: #081c24;
+  --surface: rgba(10, 32, 42, 0.74);
+  --surface-solid: #0c2633;
+  --surface-hover: rgba(16, 52, 66, 0.88);
+  --border: rgba(45, 212, 191, 0.18);
+  --border-strong: rgba(45, 212, 191, 0.35);
+  --accent: #2dd4bf;
+  --accent-2: #34d399;
+  --accent-glow: rgba(45, 212, 191, 0.25);
+  --grid-glow-1: rgba(45, 212, 191, 0.16);
+  --grid-glow-2: rgba(56, 189, 248, 0.12);
+  --grid-glow-3: rgba(52, 211, 153, 0.1);
+}
+
+[data-theme="sunset"] {
+  --bg: #130b16;
+  --bg-2: #1f1124;
+  --surface: rgba(38, 20, 44, 0.76);
+  --surface-solid: #26142c;
+  --surface-hover: rgba(56, 29, 64, 0.9);
+  --border: rgba(244, 114, 182, 0.18);
+  --border-strong: rgba(251, 191, 36, 0.34);
+  --accent: #fb923c;
+  --accent-2: #ec4899;
+  --accent-glow: rgba(251, 146, 60, 0.22);
+  --grid-glow-1: rgba(236, 72, 153, 0.16);
+  --grid-glow-2: rgba(251, 146, 60, 0.14);
+  --grid-glow-3: rgba(168, 85, 247, 0.12);
+}
+
+[data-theme="daylight"] {
+  --bg: #f4f7fb;
+  --bg-2: #e9eff7;
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-solid: #ffffff;
+  --surface-hover: #f1f5f9;
+  --border: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.22);
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-dim: #64748b;
+  --accent: #0284c7;
+  --accent-2: #7c3aed;
+  --accent-glow: rgba(2, 132, 199, 0.14);
+  --shadow: 0 14px 35px rgba(15, 23, 42, 0.08);
+  --grid-glow-1: rgba(2, 132, 199, 0.09);
+  --grid-glow-2: rgba(124, 58, 237, 0.07);
+  --grid-glow-3: rgba(245, 158, 11, 0.07);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.5;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 8% -10%, var(--grid-glow-1), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 95% 5%, var(--grid-glow-2), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 50% 105%, var(--grid-glow-3), transparent 70%);
+  background-attachment: fixed;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ============== LAYOUT SHELL ============== */
+.app-shell {
+  max-width: 1420px;
+  margin: 0 auto;
+  padding: 18px 20px 64px;
+}
+
+/* Top Navigation Bar */
+.topbar {
+  position: sticky;
+  top: 12px;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 18px;
+  background: var(--surface);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 22px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 24px var(--accent-glow);
+  flex-shrink: 0;
+}
+.brand-badge svg { width: 23px; height: 23px; color: #fff; }
+.brand-title { font-size: 1.08rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+.brand-sub { font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-mono); }
+
+.nav-tabs {
+  display: flex;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.16);
+  padding: 5px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+[data-theme="daylight"] .nav-tabs { background: rgba(15, 23, 42, 0.05); }
+.nav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: none;
+  background: transparent;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+.nav-tab:hover { color: var(--text); background: var(--surface-hover); }
+.nav-tab.active {
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 4px 16px var(--accent-glow);
+}
+.nav-tab svg { width: 16px; height: 16px; }
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn, .pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-solid);
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 11px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.icon-btn:hover, .pill-btn:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px var(--accent-glow);
+}
+.icon-btn svg, .pill-btn svg { width: 15px; height: 15px; }
+
+.theme-select {
+  appearance: none;
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.theme-select:focus { outline: 2px solid var(--accent); }
+
+/* Views */
+.view-section { display: none; animation: fadeIn 0.28s ease; }
+.view-section.active { display: block; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Glass Card */
+.card {
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+/* ============== OVERVIEW / HERO ============== */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  padding: 26px;
+}
+.hero-card::after {
+  content: "";
+  position: absolute;
+  inset: -40% -20% auto auto;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, var(--accent-glow), transparent 70%);
+  pointer-events: none;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  background: rgba(6, 182, 212, 0.12);
+  border: 1px solid rgba(6, 182, 212, 0.25);
+  padding: 4px 10px;
+  border-radius: 99px;
+  margin-bottom: 12px;
+}
+[data-theme="daylight"] .eyebrow { background: rgba(2, 132, 199, 0.1); }
+.hero-title {
+  font-size: clamp(1.55rem, 2.7vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+.gradient-text {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2), #f59e0b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero-desc {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  max-width: 60ch;
+  margin-bottom: 18px;
+}
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 11px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 8px 22px var(--accent-glow);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px var(--accent-glow); }
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-solid);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 11px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.btn-secondary:hover { border-color: var(--accent); background: var(--surface-hover); }
+
+/* Stats Panel */
+.stats-quad {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.stat-box {
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 104px;
+}
+[data-theme="daylight"] .stat-box { background: #f8fafc; }
+.stat-label { font-size: 0.74rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+.stat-val { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.03em; font-family: var(--font-mono); margin: 4px 0 2px; }
+.stat-foot { font-size: 0.76rem; color: var(--text-dim); }
+
+.xp-bar-wrap {
+  margin-top: 12px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 99px;
+  height: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+[data-theme="daylight"] .xp-bar-wrap { background: #e2e8f0; }
+.xp-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--warning));
+  border-radius: 99px;
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Quarter Phase Strip */
+.phase-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.phase-card {
+  position: relative;
+  border-radius: 16px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.phase-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.phase-month {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.phase-badge {
+  font-size: 0.69rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 99px;
+  background: rgba(255,255,255,0.08);
+  color: var(--text-muted);
+}
+.phase-card.jan .phase-badge { background: rgba(245,158,11,0.18); color: #fbbf24; }
+.phase-card.feb .phase-badge { background: rgba(6,182,212,0.18); color: #22d3ee; }
+.phase-card.mar .phase-badge { background: rgba(139,92,246,0.18); color: #a78bfa; }
+.phase-title { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+.phase-desc { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px; }
+.mini-bar { height: 6px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; }
+[data-theme="daylight"] .mini-bar { background: #e2e8f0; }
+.mini-bar > div { height: 100%; border-radius: 99px; transition: width 0.4s ease; }
+
+/* Category Rings Grid */
+.cat-rings-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.ring-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 18px 14px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.ring-card:hover { transform: translateY(-3px); border-color: var(--ring-color, var(--accent)); }
+.ring-wrap { position: relative; width: 82px; height: 82px; margin-bottom: 10px; }
+.ring-wrap svg { transform: rotate(-90deg); width: 82px; height: 82px; }
+.ring-pct {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 800;
+}
+.ring-name { font-size: 0.88rem; font-weight: 700; }
+.ring-sub { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+
+/* Adult-guidance subtle callout */
+.safety-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  font-size: 0.83rem;
+  color: var(--text);
+  margin-bottom: 18px;
+}
+.safety-banner svg { width: 18px; height: 18px; color: #f59e0b; flex-shrink: 0; margin-top: 2px; }
+.safety-banner strong { color: #fbbf24; }
+[data-theme="daylight"] .safety-banner strong { color: #b45309; }
+
+/* Today's Quick Preview on Overview */
+.today-preview-list {
+  display: grid;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+/* ============== SKILL TREE & CHECKPOINTS ============== */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  padding: 7px 13px;
+  border-radius: 99px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.chip .dot { width: 8px; height: 8px; border-radius: 50%; }
+.chip:hover { color: var(--text); border-color: var(--border-strong); }
+.chip.active {
+  color: #fff;
+  background: var(--surface-hover);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent) inset;
+}
+[data-theme="daylight"] .chip.active { background: #0f172a; color: #fff; }
+
+.search-box {
+  position: relative;
+  min-width: 240px;
+}
+.search-box input {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 9px 14px 9px 36px;
+  font-size: 0.85rem;
+}
+.search-box input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+.search-box svg {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: var(--text-dim);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(410px, 1fr));
+  gap: 16px;
+}
+
+.skill-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.skill-card:hover { border-color: var(--cat-color, var(--accent)); }
+.skill-head {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+.skill-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.68rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 99px;
+  margin-bottom: 6px;
+}
+.skill-name { font-size: 1.06rem; font-weight: 800; letter-spacing: -0.01em; }
+.skill-tag { font-size: 0.76rem; color: var(--text-muted); }
+.skill-prog-wrap { text-align: right; min-width: 68px; }
+.skill-pct { font-family: var(--font-mono); font-size: 1.15rem; font-weight: 800; }
+.skill-frac { font-size: 0.72rem; color: var(--text-dim); font-family: var(--font-mono); }
+
+.skill-body {
+  padding: 14px 16px 16px;
+  display: grid;
+  gap: 10px;
+}
+.skill-card.collapsed .skill-body { display: none; }
+.skill-note {
+  font-size: 0.77rem;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: rgba(245, 158, 11, 0.09);
+  border: 1px solid rgba(245, 158, 11, 0.24);
+  color: var(--text-muted);
+}
+
+/* Main Checkpoint (Parent) */
+.cp-block {
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: rgba(0, 0, 0, 0.14);
+  overflow: hidden;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+[data-theme="daylight"] .cp-block { background: #f8fafc; }
+.cp-block.done {
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.07);
+}
+.cp-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.cp-header:hover { background: rgba(255, 255, 255, 0.04); }
+.cp-toggle-check {
+  width: 21px;
+  height: 21px;
+  border-radius: 6px;
+  border: 2px solid var(--border-strong);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.cp-toggle-check.partial {
+  border-color: var(--warning);
+  background: rgba(245, 158, 11, 0.2);
+}
+.cp-toggle-check.partial::after {
+  content: "";
+  width: 9px;
+  height: 2.5px;
+  background: var(--warning);
+  border-radius: 2px;
+}
+.cp-toggle-check.done {
+  border-color: var(--success);
+  background: var(--success);
+}
+.cp-toggle-check.done::after {
+  content: "✓";
+  color: #fff;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.cp-title-wrap { flex: 1; min-width: 0; }
+.cp-title { font-size: 0.87rem; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.cp-block.done .cp-title { color: var(--success); }
+.cp-mini-meta { font-size: 0.7rem; color: var(--text-dim); font-family: var(--font-mono); }
+.cp-chevron {
+  width: 16px;
+  height: 16px;
+  color: var(--text-dim);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+.cp-block.open .cp-chevron { transform: rotate(90deg); }
+
+.sub-list {
+  display: none;
+  padding: 2px 12px 11px 42px;
+  border-top: 1px dashed var(--border);
+  position: relative;
+}
+.cp-block.open .sub-list { display: grid; gap: 7px; padding-top: 9px; }
+.sub-list::before {
+  content: "";
+  position: absolute;
+  left: 22px;
+  top: 0;
+  bottom: 14px;
+  width: 2px;
+  background: var(--border);
+  border-radius: 2px;
+}
+
+/* Sub-checkpoint row */
+.sub-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  font-size: 0.82rem;
+}
+.sub-item:hover { background: var(--surface-hover); }
+.sub-item input[type="checkbox"] {
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  border: 1.8px solid var(--border-strong);
+  border-radius: 5px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all 0.16s ease;
+  background: transparent;
+}
+.sub-item input[type="checkbox"]:checked {
+  background: var(--cat-color, var(--accent));
+  border-color: var(--cat-color, var(--accent));
+}
+.sub-item input[type="checkbox"]:checked::after {
+  content: "✓";
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+}
+.sub-text { flex: 1; line-height: 1.38; }
+.sub-item.checked .sub-text {
+  text-decoration: line-through;
+  color: var(--text-dim);
+}
+.sub-day-badge {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  color: var(--text-dim);
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.sub-day-badge:hover { color: var(--accent); border-color: var(--accent); }
+
+/* ============== 3-MONTH CALENDAR VIEW ============== */
+.cal-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.month-switcher {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.month-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 9px 16px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.month-btn:hover { border-color: var(--accent); }
+.month-btn.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 5px 18px var(--accent-glow);
+}
+
+.cal-layout {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 7px;
+  margin-bottom: 7px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 7px;
+}
+.cal-empty { min-height: 82px; }
+.cal-cell {
+  position: relative;
+  min-height: 92px;
+  border-radius: 13px;
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid var(--border);
+  padding: 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.18s ease;
+  text-align: left;
+}
+[data-theme="daylight"] .cal-cell { background: #f8fafc; }
+.cal-cell:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  background: var(--surface-hover);
+}
+.cal-cell.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent), 0 8px 20px var(--accent-glow);
+  background: var(--surface-hover);
+}
+.cal-cell.today {
+  border-color: #f59e0b;
+}
+.cal-cell.all-done {
+  border-color: rgba(16, 185, 129, 0.6);
+  background: rgba(16, 185, 129, 0.1);
+}
+.cal-day-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+.cal-num { font-family: var(--font-mono); font-size: 0.88rem; font-weight: 800; }
+.cal-today-tag {
+  font-size: 0.57rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #f59e0b;
+  color: #111;
+}
+.cal-done-icon { font-size: 0.72rem; color: var(--success); font-weight: 900; }
+.cal-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 6px 0 4px;
+}
+.cal-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  opacity: 0.9;
+}
+.cal-dot.done { opacity: 0.28; }
+.cal-cell-foot {
+  font-size: 0.65rem;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+}
+.cal-cell-bar {
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255,255,255,0.08);
+  overflow: hidden;
+  margin-top: 3px;
+}
+[data-theme="daylight"] .cal-cell-bar { background: #cbd5e1; }
+.cal-cell-bar > div { height: 100%; background: var(--success); border-radius: 99px; transition: width 0.25s ease; }
+
+.cal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+.cal-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.cal-legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+/* Day Roadmap Panel */
+.day-panel {
+  position: sticky;
+  top: 90px;
+}
+.day-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+.day-nav-btns { display: flex; gap: 5px; }
+.day-phase {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.day-date-title { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+.day-theme { font-size: 0.84rem; color: var(--text-muted); margin-top: 2px; }
+.day-tip {
+  font-size: 0.79rem;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(6, 182, 212, 0.1);
+  border: 1px solid rgba(6, 182, 212, 0.25);
+  margin-bottom: 14px;
+}
+
+.roadmap-timeline {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  padding-left: 20px;
+}
+.roadmap-timeline::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-2), transparent);
+  opacity: 0.5;
+}
+.road-step {
+  position: relative;
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 12px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+[data-theme="daylight"] .road-step { background: #f8fafc; }
+.road-step::before {
+  content: "";
+  position: absolute;
+  left: -18px;
+  top: 16px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--step-color, var(--accent));
+  box-shadow: 0 0 8px var(--step-color, var(--accent));
+}
+.road-step:hover { border-color: var(--step-color, var(--accent)); }
+.road-step.checked { opacity: 0.65; }
+.road-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.road-slot-label {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 99px;
+}
+.road-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+.road-main input[type="checkbox"] {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 1.8px solid var(--border-strong);
+  border-radius: 5px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.road-main input[type="checkbox"]:checked {
+  background: var(--success);
+  border-color: var(--success);
+}
+.road-main input[type="checkbox"]:checked::after {
+  content: "✓";
+  color: #fff;
+  font-size: 12px;
+  font-weight: 900;
+}
+.road-text { font-size: 0.84rem; font-weight: 600; line-height: 1.35; }
+.road-step.checked .road-text { text-decoration: line-through; color: var(--text-dim); }
+.road-parent { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+
+.custom-day-box {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+}
+.custom-day-box h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 8px; }
+.add-task-row {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 8px;
+}
+.add-task-row input {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 0.82rem;
+}
+[data-theme="daylight"] .add-task-row input { background: #fff; }
+.custom-task-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.03);
+  font-size: 0.81rem;
+  margin-bottom: 5px;
+}
+.custom-task-item span { flex: 1; }
+.custom-task-item.done span { text-decoration: line-through; color: var(--text-dim); }
+.del-mini {
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+}
+.del-mini:hover { color: var(--danger); }
+.day-note-area {
+  width: 100%;
+  min-height: 66px;
+  margin-top: 10px;
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 0.81rem;
+  resize: vertical;
+}
+[data-theme="daylight"] .day-note-area { background: #fff; }
+
+/* ============== GUIDE / HOSTING & DESKTOP APP VIEW ============== */
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+}
+.guide-card h3 { font-size: 1.05rem; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.guide-card p, .guide-card li { font-size: 0.85rem; color: var(--text-muted); line-height: 1.55; }
+.guide-card ol, .guide-card ul { padding-left: 20px; display: grid; gap: 6px; margin-top: 8px; }
+code {
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  background: rgba(6, 182, 212, 0.13);
+  color: var(--accent);
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+.data-actions-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* ============== FLOATING POMODORO TIMER ============== */
+.pomo-fab {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--surface-solid);
+  border: 1px solid var(--accent);
+  border-radius: 99px;
+  padding: 10px 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45), 0 0 18px var(--accent-glow);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+.pomo-panel {
+  position: fixed;
+  right: 22px;
+  bottom: 78px;
+  z-index: 60;
+  width: 280px;
+  padding: 18px;
+  background: var(--surface-solid);
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  display: none;
+}
+.pomo-panel.open { display: block; animation: fadeIn 0.2s ease; }
+.pomo-display {
+  font-family: var(--font-mono);
+  font-size: 2.3rem;
+  font-weight: 800;
+  text-align: center;
+  margin: 10px 0 12px;
+  letter-spacing: 0.04em;
+}
+.pomo-modes, .pomo-btns {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+.pomo-modes { margin-bottom: 10px; }
+
+/* Toast & Confetti */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(90px);
+  background: var(--surface-solid);
+  border: 1px solid var(--accent);
+  color: var(--text);
+  padding: 10px 18px;
+  border-radius: 99px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+  z-index: 80;
+  opacity: 0;
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+#confettiCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* Responsive */
+@media (max-width: 1120px) {
+  .hero-grid, .cal-layout { grid-template-columns: 1fr; }
+  .cat-rings-grid { grid-template-columns: repeat(3, 1fr); }
+  .day-panel { position: static; }
+}
+@media (max-width: 780px) {
+  .app-shell { padding: 12px 12px 84px; }
+  .phase-strip { grid-template-columns: 1fr; }
+  .cat-rings-grid { grid-template-columns: repeat(2, 1fr); }
+  .skills-grid { grid-template-columns: 1fr; }
+  .cal-cell { min-height: 70px; padding: 6px; }
+  .cal-dots { display: none; }
+}
+@media print {
+  .topbar, .pomo-fab, .pomo-panel, .toast { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+  .card, .skill-card { box-shadow: none !important; border: 1px solid #ccc !important; }
+}
+</style>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+
+<div class="app-shell">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <div>
+        <div class="brand-title">QuestBoard 2027</div>
+        <div class="brand-sub">90-Day Study Roadmap · Jan–Mar</div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Primary Views">
+      <button class="nav-tab active" data-view="overview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Dashboard
+      </button>
+      <button class="nav-tab" data-view="calendar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        3-Month Calendar
+      </button>
+      <button class="nav-tab" data-view="skills">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        Skill Checkpoints
+      </button>
+      <button class="nav-tab" data-view="guide">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Deploy & Backup
+      </button>
+    </nav>
+
+    <div class="topbar-actions">
+      <select id="themeSelect" class="theme-select" title="Switch Visual Theme" aria-label="Theme">
+        <option value="obsidian">Obsidian Dark</option>
+        <option value="aurora">Aurora Teal</option>
+        <option value="sunset">Sunset Neon</option>
+        <option value="daylight">Daylight Light</option>
+      </select>
+      <button class="icon-btn" id="quickExportBtn" title="Export progress JSON">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Backup
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 1: DASHBOARD ==================== -->
+  <section id="view-overview" class="view-section active">
+    <div class="hero-grid">
+      <div class="card hero-card">
+        <div class="eyebrow">● LIVE MISSION · COLOMBO · Q1 2027</div>
+        <h1 class="hero-title">Master <span class="gradient-text">90 Days</span> One Sub-Checkpoint at a Time.</h1>
+        <p class="hero-desc">
+          Month 1 focuses on finishing your <strong>Economy Sprint</strong> (Forex learning &amp; Fiverr course study).
+          <strong>A/L Subjects</strong> run continuously through January, February, and March—paired step by step with
+          Communication, Web Development, and Game Development.
+        </p>
+        <div class="hero-cta-row">
+          <button class="btn-primary" id="jumpTodayBtn">Open Today's Roadmap (Jan 1) →</button>
+          <button class="btn-secondary" id="goSkillsBtn">Explore Nested Checkpoints</button>
+        </div>
+        <div style="margin-top:20px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); font-family:var(--font-mono);">
+            <span id="xpRankLabel">RANK: LEVEL 1 APPRENTICE</span>
+            <span id="xpNumbersLabel">0 XP · 0 / 0 Done</span>
+          </div>
+          <div class="xp-bar-wrap"><div class="xp-bar-fill" id="xpBarFill"></div></div>
+        </div>
+      </div>
+
+      <div class="card stats-quad">
+        <div class="stat-box">
+          <span class="stat-label">Overall Mastery</span>
+          <div class="stat-val" id="statPct">0%</div>
+          <span class="stat-foot" id="statSubCount">0 sub-checkpoints done</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Main Checkpoints</span>
+          <div class="stat-val" id="statMainCp">0/0</div>
+          <span class="stat-foot">Auto-fulfilled by sub-tasks</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Jan Economy Sprint</span>
+          <div class="stat-val" style="color:#f59e0b;" id="statEcoPct">0%</div>
+          <span class="stat-foot">Target: complete in January</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Active Streak</span>
+          <div class="stat-val" style="color:#10b981;" id="statStreak">0d</div>
+          <span class="stat-foot" id="statDaysLeft">90 days in roadmap</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="safety-banner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <div><strong>Smart Study Note for Economy Topics:</strong> Treat January's Forex &amp; Fiverr tracks as <em>learning, note-taking, and skill-building</em> first. Before purchasing any paid course, opening a trading/freelancing account, or spending money online, review the terms and age requirements with a parent, guardian, or trusted adult.</div>
+    </div>
+
+    <!-- 3-Month Phase Timeline -->
+    <div class="phase-strip" id="phaseStrip"></div>
+
+    <!-- 5 Category Progress Rings -->
+    <div class="cat-rings-grid" id="catRingsGrid"></div>
+
+    <!-- Selected / Today's Quick Mission -->
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+        <div>
+          <h2 style="font-size:1.12rem; font-weight:800;" id="quickDayHeading">Today's Roadmap</h2>
+          <p style="font-size:0.82rem; color:var(--text-muted);" id="quickDaySub">Check tasks directly here or jump to the full 3-Month Calendar.</p>
+        </div>
+        <button class="pill-btn" id="openFullCalBtn">Open Full Calendar →</button>
+      </div>
+      <div class="today-preview-list" id="todayPreviewList"></div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 2: 3-MONTH CALENDAR ==================== -->
+  <section id="view-calendar" class="view-section">
+    <div class="cal-controls">
+      <div class="month-switcher">
+        <button class="month-btn active" data-month="2027-01">Jan 2027 · Economy Sprint</button>
+        <button class="month-btn" data-month="2027-02">Feb 2027 · Core Dev &amp; A/L</button>
+        <button class="month-btn" data-month="2027-03">Mar 2027 · Realism &amp; Finals</button>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="pill-btn" id="calJumpToday">Jump to Jan 1</button>
+        <button class="pill-btn" id="calFirstIncomplete">Next Unfinished Day</button>
+      </div>
+    </div>
+
+    <div class="cal-layout">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h2 id="calMonthTitle" style="font-size:1.25rem; font-weight:800;">January 2027</h2>
+          <span id="calMonthStats" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--text-muted);"></span>
+        </div>
+        <div class="cal-weekdays">
+          <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-legend">
+          <span><i style="background:#f59e0b"></i> Economy (Jan)</span>
+          <span><i style="background:#10b981"></i> A/L Subjects</span>
+          <span><i style="background:#06b6d4"></i> Web Dev</span>
+          <span><i style="background:#8b5cf6"></i> Game Dev</span>
+          <span><i style="background:#f43f5e"></i> Communication</span>
+          <span style="margin-left:auto; color:var(--text-dim);">Click any date → view roadmap</span>
+        </div>
+      </div>
+
+      <!-- Day Inspector Drawer -->
+      <aside class="card day-panel" id="dayPanel">
+        <div class="day-panel-head">
+          <div>
+            <div class="day-phase" id="dpPhase">Month 1</div>
+            <div class="day-date-title" id="dpDateTitle">Fri, Jan 1, 2027</div>
+            <div class="day-theme" id="dpTheme">Launch Day</div>
+          </div>
+          <div class="day-nav-btns">
+            <button class="icon-btn" id="dpPrev" title="Previous day">‹</button>
+            <button class="icon-btn" id="dpNext" title="Next day">›</button>
+          </div>
+        </div>
+
+        <div class="day-tip" id="dpTip" style="display:none;"></div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:0.78rem; font-family:var(--font-mono); color:var(--text-muted);">
+          <span>DAY ROADMAP</span>
+          <span id="dpProgressLabel">0 / 0 done</span>
+        </div>
+        <div class="roadmap-timeline" id="dpTimeline"></div>
+
+        <div class="custom-day-box">
+          <h4>Custom Personal Tasks &amp; Notes</h4>
+          <div class="add-task-row">
+            <input type="text" id="customTaskInput" placeholder="Add an extra task for this day..." maxlength="120" />
+            <button class="pill-btn" id="addCustomTaskBtn">+ Add</button>
+          </div>
+          <div id="customTaskList"></div>
+          <textarea class="day-note-area" id="dayNoteInput" placeholder="Write quick reflections, video timestamps, or formula reminders for this date..."></textarea>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 3: SKILL CHECKPOINTS ==================== -->
+  <section id="view-skills" class="view-section">
+    <div class="toolbar">
+      <div class="filter-chips" id="filterChips"></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="skillSearch" placeholder="Search topic, tag, or checkpoint..." />
+        </div>
+        <button class="pill-btn" id="expandAllBtn">Expand All</button>
+        <button class="pill-btn" id="collapseAllBtn">Collapse All</button>
+      </div>
+    </div>
+
+    <div class="skills-grid" id="skillsGrid"></div>
+  </section>
+
+  <!-- ==================== VIEW 4: DEPLOY, APP & BACKUP ==================== -->
+  <section id="view-guide" class="view-section">
+    <div class="guide-grid">
+      <div class="card guide-card">
+        <h3>🚀 Host on GitHub Pages</h3>
+        <p>Keep this single file named <code>index.html</code> so GitHub Pages serves it automatically:</p>
+        <ol>
+          <li>Create a new GitHub repository (for example, <code>study-roadmap-2027</code>).</li>
+          <li>Upload this <code>index.html</code> file directly to the root folder (not inside a subfolder).</li>
+          <li>Go to <strong>Settings → Pages</strong> in your repository.</li>
+          <li>Under Source, select <strong>Deploy from a branch</strong>, choose <code>main</code> and <code>/(root)</code>, then click <strong>Save</strong>.</li>
+          <li>Wait ~1–2 minutes and open your live link shown under Pages (or check the Actions tab).</li>
+        </ol>
+      </div>
+
+      <div class="card guide-card">
+        <h3>🖥️ Launch as a Desktop App</h3>
+        <p>You have three ways to open this like a real desktop app without regular browser tabs:</p>
+        <ul>
+          <li><strong>Fastest (Chrome / Edge):</strong> Open your GitHub Pages link → Menu → <em>Cast, save, and share → Install page as app</em> (Chrome) or <em>Apps → Install this site as an app</em> (Edge). It gets its own clean window &amp; desktop icon.</li>
+          <li><strong>Lightweight Offline EXE (Neutralinojs):</strong> Uses Windows WebView2 (~tiny file size). Run <code>npm i -g @neutralinojs/neu</code>, place <code>index.html</code> inside <code>resources/</code>, then <code>neu build --release</code>.</li>
+          <li><strong>Full Native Wrapper (Tauri v2 / Electron):</strong> Tauri v2 (~5–10 MB using Rust + WebView2) or Electron (~120 MB+ bundling Chromium) give full offline desktop apps with custom icons.</li>
+        </ul>
+      </div>
+
+      <div class="card guide-card">
+        <h3>💾 Save, Transfer &amp; Reset Data</h3>
+        <p>Your progress saves automatically inside your browser's <code>localStorage</code> on the exact device &amp; URL where you open it. Export a JSON backup anytime to transfer progress between your local file and your GitHub Pages link!</p>
+        <div class="data-actions-grid">
+          <button class="btn-primary" id="exportJsonBtn">Export Backup (.json)</button>
+          <button class="btn-secondary" id="importJsonBtn">Import Backup (.json)</button>
+          <input type="file" id="importFileInput" accept=".json,application/json" hidden />
+          <button class="pill-btn" onclick="window.print()">Print / Save PDF</button>
+          <button class="pill-btn" id="resetProgressBtn" style="color:var(--danger); border-color:rgba(244,63,94,0.4);">Reset All Progress</button>
+        </div>
+      </div>
+
+      <div class="card guide-card">
+        <h3>🎯 How Checkpoints Sync</h3>
+        <p>Every task uses a <strong>two-way live link</strong>:</p>
+        <ul>
+          <li>Checking a <strong>Sub-checkpoint</strong> inside the Skill Tree marks its matching day complete on the <strong>3-Month Calendar</strong> (and vice versa!).</li>
+          <li>Once all sub-checkpoints inside a Main Checkpoint are done, the <strong>Main Checkpoint auto-checks green</strong> and pops a celebration!</li>
+          <li>Clicking a Main Checkpoint checkbox directly lets you mark/unmark all its sub-checkpoints together.</li>
+          <li>Use the floating <strong>Focus Timer</strong> in the bottom-right corner for 25/5 or 50/10 study sprints.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FLOATING POMODORO TIMER -->
+<div class="pomo-panel" id="pomoPanel">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <strong style="font-size:0.86rem;">Focus Sprint Timer</strong>
+    <button class="del-mini" id="pomoClose">×</button>
+  </div>
+  <div class="pomo-display" id="pomoDisplay">25:00</div>
+  <div class="pomo-modes">
+    <button class="pill-btn" data-mins="25">25m</button>
+    <button class="pill-btn" data-mins="50">50m</button>
+    <button class="pill-btn" data-mins="5">5m Break</button>
+  </div>
+  <div class="pomo-btns">
+    <button class="btn-primary" id="pomoStartBtn" style="padding:8px 16px;">Start</button>
+    <button class="btn-secondary" id="pomoResetBtn" style="padding:8px 14px;">Reset</button>
+  </div>
+</div>
+<button class="pomo-fab" id="pomoFab" title="Toggle Study Timer">
+  <span>⏱</span>
+  <span id="pomoFabText">25:00</span>
+</button>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const APP_DATA = {"categories": [{"id": "economy", "name": "Economy Sprint", "short": "Economy", "color": "#f59e0b", "soft": "rgba(245, 158, 11, 0.14)", "priority": "Month 1 Target (Jan)", "desc": "Forex concepts & freelancing fundamentals scheduled to finish in January 2027. Always check with a parent or guardian before buying courses or opening accounts."}, {"id": "al", "name": "A/L Subjects", "short": "A/L Core", "color": "#10b981", "soft": "rgba(16, 185, 129, 0.14)", "priority": "Continuous (Jan–Mar)", "desc": "Steady daily rotation across Combined Mathematics, Physics, and ICT—building core theory and past-paper confidence every month."}, {"id": "comm", "name": "Communication", "short": "Comm", "color": "#f43f5e", "soft": "rgba(244, 63, 94, 0.14)", "priority": "Continuous Growth", "desc": "English speaking fluency, structured presentations, and confident speech delivery—built through short daily reps."}, {"id": "web", "name": "Web Development", "short": "Web Dev", "color": "#06b6d4", "soft": "rgba(6, 182, 212, 0.14)", "priority": "From PC · Full Track", "desc": "Step-by-step path from HTML & CSS to JavaScript, PHP, and C++ programming fundamentals."}, {"id": "game", "name": "Game Development", "short": "Game Dev", "color": "#8b5cf6", "soft": "rgba(139, 92, 246, 0.14)", "priority": "From PC · 3D Track", "desc": "Blender modeling, C# scripting, Unity scenes, PBR texturing, and realistic lighting & polish."}], "skills": [{"id": "eco-forex-pl", "cat": "economy", "name": "Forex: Comz Gura Playlist", "tag": "January Sprint", "note": "Educational study & concept notes only. Practice observation safely on demo/paper concepts; discuss any real financial decisions with a parent/guardian.", "checkpoints": [{"id": "eco-forex-pl-cp1", "title": "Market Basics & Terminology", "subs": [{"id": "eco-forex-pl-cp1-s1", "text": "Watch intro videos & list major currency pairs (EUR/USD, GBP/USD, USD/JPY)"}, {"id": "eco-forex-pl-cp1-s2", "text": "Write glossary notes: pips, lots, spread, leverage, bid/ask & sessions"}, {"id": "eco-forex-pl-cp1-s3", "text": "Map trading session overlap hours (Tokyo, London, New York in Sri Lanka time)"}]}, {"id": "eco-forex-pl-cp2", "title": "Candlesticks & Price Action", "subs": [{"id": "eco-forex-pl-cp2-s1", "text": "Study candlestick anatomy (open, high, low, close, wicks & body)"}, {"id": "eco-forex-pl-cp2-s2", "text": "Identify reversal & continuation patterns (doji, engulfing, pin bar)"}, {"id": "eco-forex-pl-cp2-s3", "text": "Annotate 5 historical chart screenshots marking swing highs & lows"}]}, {"id": "eco-forex-pl-cp3", "title": "Structure, Trends & Indicators", "subs": [{"id": "eco-forex-pl-cp3-s1", "text": "Learn trend identification (HH/HL vs LH/LL) and trendlines"}, {"id": "eco-forex-pl-cp3-s2", "text": "Mark key Support, Resistance & supply/demand zones on past charts"}, {"id": "eco-forex-pl-cp3-s3", "text": "Review moving averages, RSI basics & common beginner traps"}]}, {"id": "eco-forex-pl-cp4", "title": "Risk Theory & Playlist Wrap-Up", "subs": [{"id": "eco-forex-pl-cp4-s1", "text": "Summarize position sizing, stop-loss, take-profit & risk-to-reward concepts"}, {"id": "eco-forex-pl-cp4-s2", "text": "Write a 1-page psychology & discipline checklist (avoiding FOMO)"}, {"id": "eco-forex-pl-cp4-s3", "text": "Complete remaining Comz Gura playlist episodes & consolidate final notes"}]}]}, {"id": "eco-forex-buy", "cat": "economy", "name": "Forex: Course Planning & Purchase", "tag": "January Sprint", "note": "Before buying any paid course or signing up on platforms, verify credibility and get permission from a parent or guardian.", "checkpoints": [{"id": "eco-forex-buy-cp1", "title": "Course Syllabus & Audit", "subs": [{"id": "eco-forex-buy-cp1-s1", "text": "List every topic advertised in the 'Practically Everything' Forex course"}, {"id": "eco-forex-buy-cp1-s2", "text": "Compare what is already covered free in the Comz Gura playlist vs new modules"}, {"id": "eco-forex-buy-cp1-s3", "text": "Check independent reviews & verify refund/access terms safely"}]}, {"id": "eco-forex-buy-cp2", "title": "Adult Review & Readiness Decision", "subs": [{"id": "eco-forex-buy-cp2-s1", "text": "Discuss the course syllabus, credibility & age requirements with a parent/guardian"}, {"id": "eco-forex-buy-cp2-s2", "text": "Decide go / wait / alternative free study plan based on that conversation"}, {"id": "eco-forex-buy-cp2-s3", "text": "If approved, organize course access links & study calendar folder (no impulsive buys)"}]}]}, {"id": "eco-fiverr", "cat": "economy", "name": "Fiverr: Course Watch & Skill Prep", "tag": "January Sprint", "note": "Focus on learning digital service skills, communication, and portfolio crafting. Check platform age rules and involve a parent/guardian before opening any account.", "checkpoints": [{"id": "eco-fiverr-cp1", "title": "Freelancing Foundations", "subs": [{"id": "eco-fiverr-cp1-s1", "text": "Watch opening modules of 'Practically Everything' Fiverr course & take notes"}, {"id": "eco-fiverr-cp1-s2", "text": "Understand how digital marketplaces, service packages & buyer needs work"}, {"id": "eco-fiverr-cp1-s3", "text": "Check platform minimum-age/terms rules & note guardian guidance needed"}]}, {"id": "eco-fiverr-cp2", "title": "Service Positioning & Gig Research", "subs": [{"id": "eco-fiverr-cp2-s1", "text": "Analyze how top-rated service listings write clear titles & descriptions"}, {"id": "eco-fiverr-cp2-s2", "text": "Match your real skills (Web HTML/CSS, Blender 3D, Design) to sample service ideas"}, {"id": "eco-fiverr-cp2-s3", "text": "Draft 2 practice service outlines (scope, deliverables, revision limits)"}]}, {"id": "eco-fiverr-cp3", "title": "Client Communication & Portfolio Prep", "subs": [{"id": "eco-fiverr-cp3-s1", "text": "Watch modules on messaging etiquette, setting timelines & handling feedback"}, {"id": "eco-fiverr-cp3-s2", "text": "Create a simple sample-work checklist using personal practice projects"}, {"id": "eco-fiverr-cp3-s3", "text": "Complete final course watch & summarize top 10 actionable freelancing lessons"}]}]}, {"id": "al-math", "cat": "al", "name": "Combined Mathematics", "tag": "Pure + Applied", "note": "", "checkpoints": [{"id": "al-math-cp1", "title": "Pure: Algebra & Functions", "subs": [{"id": "al-math-cp1-s1", "text": "Revise quadratics, discriminant, roots & sketching parabolas"}, {"id": "al-math-cp1-s2", "text": "Practice polynomial division, remainder & factor theorems"}, {"id": "al-math-cp1-s3", "text": "Solve 10 partial fractions & rational inequality problems"}]}, {"id": "al-math-cp2", "title": "Pure: Trigonometry & Geometry", "subs": [{"id": "al-math-cp2-s1", "text": "Drill compound angle, double angle & factor formulae"}, {"id": "al-math-cp2-s2", "text": "Solve general trigonometric equations with interval checks"}, {"id": "al-math-cp2-s3", "text": "Practice straight lines, gradients, perpendiculars & circle equations"}]}, {"id": "al-math-cp3", "title": "Pure: Calculus Core", "subs": [{"id": "al-math-cp3-s1", "text": "Master limits & first-principles differentiation rules"}, {"id": "al-math-cp3-s2", "text": "Apply product, quotient & chain rules on 15 graded questions"}, {"id": "al-math-cp3-s3", "text": "Solve stationary points, curve sketching & tangent/normal problems"}, {"id": "al-math-cp3-s4", "text": "Practice standard integration, substitution & area under curves"}]}, {"id": "al-math-cp4", "title": "Applied: Mechanics & Vectors", "subs": [{"id": "al-math-cp4-s1", "text": "Revise 2D vector addition, dot product & resolving forces"}, {"id": "al-math-cp4-s2", "text": "Solve kinematics SUVAT & velocity-time graph problems"}, {"id": "al-math-cp4-s3", "text": "Apply equilibrium, Lami's theorem & friction equations"}, {"id": "al-math-cp4-s4", "text": "Work through Newton's laws & connected-particle past paper Qs"}]}, {"id": "al-math-cp5", "title": "Applied: Probability & Past Papers", "subs": [{"id": "al-math-cp5-s1", "text": "Review permutations, combinations & conditional probability"}, {"id": "al-math-cp5-s2", "text": "Solve Bayes/tree-diagram practice set (10 questions)"}, {"id": "al-math-cp5-s3", "text": "Attempt 1 timed Pure Maths past-paper section & mark mistakes"}, {"id": "al-math-cp5-s4", "text": "Attempt 1 timed Applied Maths past-paper section & build error log"}]}]}, {"id": "al-phys", "cat": "al", "name": "Physics", "tag": "Theory + Structured", "note": "", "checkpoints": [{"id": "al-phys-cp1", "title": "Measurement & Vectors", "subs": [{"id": "al-phys-cp1-s1", "text": "Master SI units, derived quantities & dimensional analysis checks"}, {"id": "al-phys-cp1-s2", "text": "Revise Vernier caliper, micrometer & percentage error calculations"}, {"id": "al-phys-cp1-s3", "text": "Practice vector resolution & plotting/interpreting experimental graphs"}]}, {"id": "al-phys-cp2", "title": "Mechanics Core", "subs": [{"id": "al-phys-cp2-s1", "text": "Solve 1D & 2D projectile motion problems with clear free-body diagrams"}, {"id": "al-phys-cp2-s2", "text": "Practice resultant forces, moments, couples & equilibrium conditions"}, {"id": "al-phys-cp2-s3", "text": "Drill work, energy conservation, power & efficiency calculations"}, {"id": "al-phys-cp2-s4", "text": "Review circular motion, momentum impulses & fluid pressure basics"}]}, {"id": "al-phys-cp3", "title": "Oscillations & Waves", "subs": [{"id": "al-phys-cp3-s1", "text": "Master SHM equations, simple pendulum & energy graphs"}, {"id": "al-phys-cp3-s2", "text": "Compare transverse/longitudinal waves, reflection & refraction"}, {"id": "al-phys-cp3-s3", "text": "Practice strings, air columns, resonance & Doppler effect Qs"}, {"id": "al-phys-cp3-s4", "text": "Complete ray diagrams for lenses & optical instruments"}]}, {"id": "al-phys-cp4", "title": "Thermal Physics", "subs": [{"id": "al-phys-cp4-s1", "text": "Revise temperature scales, thermal expansion & gas laws"}, {"id": "al-phys-cp4-s2", "text": "Practice kinetic theory, specific heat capacity & latent heat Qs"}, {"id": "al-phys-cp4-s3", "text": "Review humidity, thermodynamics laws & heat transfer modes"}]}, {"id": "al-phys-cp5", "title": "Fields Preview & Past Paper Drills", "subs": [{"id": "al-phys-cp5-s1", "text": "Study Newton's law of gravitation, field intensity & potential"}, {"id": "al-phys-cp5-s2", "text": "Revise Coulomb's law, electric field lines & basic capacitors"}, {"id": "al-phys-cp5-s3", "text": "Attempt 25 timed Physics MCQs & review every wrong option"}, {"id": "al-phys-cp5-s4", "text": "Write 2 structured practical-based essay questions & self-mark"}]}]}, {"id": "al-ict", "cat": "al", "name": "ICT", "tag": "Local A/L Syllabus", "note": "", "checkpoints": [{"id": "al-ict-cp1", "title": "Data Representation & Logic", "subs": [{"id": "al-ict-cp1-s1", "text": "Master Binary, Octal, Decimal & Hexadecimal conversions"}, {"id": "al-ict-cp1-s2", "text": "Practice binary addition, two's complement & ASCII/Unicode"}, {"id": "al-ict-cp1-s3", "text": "Build truth tables for AND, OR, NOT, NAND, NOR, XOR gates"}, {"id": "al-ict-cp1-s4", "text": "Simplify Boolean expressions using laws & 3/4-variable K-Maps"}]}, {"id": "al-ict-cp2", "title": "Architecture, OS & Networks", "subs": [{"id": "al-ict-cp2-s1", "text": "Diagram Von Neumann architecture, CU, ALU, registers & buses"}, {"id": "al-ict-cp2-s2", "text": "Summarize OS functions: process, memory & file management"}, {"id": "al-ict-cp2-s3", "text": "Compare LAN/MAN/WAN, topologies & router/switch roles"}, {"id": "al-ict-cp2-s4", "text": "Drill TCP/IP, HTTP, FTP, DNS & basic IPv4 subnetting"}]}, {"id": "al-ict-cp3", "title": "Databases & SQL", "subs": [{"id": "al-ict-cp3-s1", "text": "Draw ER diagrams with entities, attributes & cardinality"}, {"id": "al-ict-cp3-s2", "text": "Normalize a sample table step-by-step (1NF → 2NF → 3NF)"}, {"id": "al-ict-cp3-s3", "text": "Write SELECT, INSERT, UPDATE, DELETE & JOIN SQL queries"}]}, {"id": "al-ict-cp4", "title": "Web Tech, SDLC & Python", "subs": [{"id": "al-ict-cp4-s1", "text": "Revise SDLC phases, feasibility & DFD/flowchart diagrams"}, {"id": "al-ict-cp4-s2", "text": "Practice Python variables, loops, lists, functions & tracing"}, {"id": "al-ict-cp4-s3", "text": "Attempt 20 A/L ICT MCQs + 1 structured database/logic essay"}]}]}, {"id": "comm-eng", "cat": "comm", "name": "English Speaking Skills", "tag": "Daily Reps", "note": "", "checkpoints": [{"id": "comm-eng-cp1", "title": "Pronunciation & Shadowing", "subs": [{"id": "comm-eng-cp1-s1", "text": "Record a 1-minute baseline intro to spot pace & filler words"}, {"id": "comm-eng-cp1-s2", "text": "Practice 10 min shadowing of clear English speakers (intonation & stress)"}, {"id": "comm-eng-cp1-s3", "text": "Drill tricky consonant sounds, endings & word linking aloud"}]}, {"id": "comm-eng-cp2", "title": "Everyday & Tech Fluency", "subs": [{"id": "comm-eng-cp2-s1", "text": "Build a 30-phrase deck for explaining ideas & asking clear questions"}, {"id": "comm-eng-cp2-s2", "text": "Speak 2 minutes daily without switching languages (describe your day)"}, {"id": "comm-eng-cp2-s3", "text": "Explain 1 HTML or Physics concept aloud in plain English"}]}, {"id": "comm-eng-cp3", "title": "Review & Confidence Upgrade", "subs": [{"id": "comm-eng-cp3-s1", "text": "Compare a new 2-minute recording against your Jan baseline"}, {"id": "comm-eng-cp3-s2", "text": "Practice pausing silently instead of saying 'um' or 'like'"}, {"id": "comm-eng-cp3-s3", "text": "Hold a 5-minute mock Q&A conversation explaining your 3-month project"}]}]}, {"id": "comm-pres", "cat": "comm", "name": "Presenting Skills", "tag": "Slides & Presence", "note": "", "checkpoints": [{"id": "comm-pres-cp1", "title": "Slide Storytelling & Structure", "subs": [{"id": "comm-pres-cp1-s1", "text": "Learn Problem → Idea → Demo → Impact slide framework"}, {"id": "comm-pres-cp1-s2", "text": "Create a clean 5-slide deck (minimal text, strong visuals)"}, {"id": "comm-pres-cp1-s3", "text": "Design clear signposting phrases ('First…', 'Notice how…', 'Next…')"}]}, {"id": "comm-pres-cp2", "title": "Delivery & Audience Connection", "subs": [{"id": "comm-pres-cp2-s1", "text": "Practice open posture, hand gestures & calm eye contact with camera"}, {"id": "comm-pres-cp2-s2", "text": "Time a 3-minute deck run-through without reading slides verbatim"}, {"id": "comm-pres-cp2-s3", "text": "Prepare crisp answers for 5 likely audience questions"}]}, {"id": "comm-pres-cp3", "title": "Capstone Demo Presentation", "subs": [{"id": "comm-pres-cp3-s1", "text": "Present your mini web page or 3D scene aloud on video"}, {"id": "comm-pres-cp3-s2", "text": "Review recording: check clarity, energy, pacing & visual timing"}, {"id": "comm-pres-cp3-s3", "text": "Polish slides & repeat final clean 4-minute run"}]}]}, {"id": "comm-speech", "cat": "comm", "name": "Speech Delivering Skills", "tag": "Voice & Stage", "note": "", "checkpoints": [{"id": "comm-speech-cp1", "title": "Speech Crafting", "subs": [{"id": "comm-speech-cp1-s1", "text": "Write 3 opening hooks (story, surprising question, bold fact)"}, {"id": "comm-speech-cp1-s2", "text": "Draft a 2-minute motivational or tech speech with 3 clear points"}, {"id": "comm-speech-cp1-s3", "text": "Craft a memorable closing call-to-reflection line"}]}, {"id": "comm-speech-cp2", "title": "Vocal Variety & Timing", "subs": [{"id": "comm-speech-cp2-s1", "text": "Practice volume projection, pitch variation & purposeful 2-sec pauses"}, {"id": "comm-speech-cp2-s2", "text": "Mark emphasis words & breathing cues directly on your script"}, {"id": "comm-speech-cp2-s3", "text": "Practice delivering key sections from bullet cues (no memorizing word-for-word)"}]}, {"id": "comm-speech-cp3", "title": "Impromptu & Stage Mastery", "subs": [{"id": "comm-speech-cp3-s1", "text": "Complete 3 random-topic 60-second impromptu speaking drills"}, {"id": "comm-speech-cp3-s2", "text": "Record a full standing speech delivery simulating an audience"}, {"id": "comm-speech-cp3-s3", "text": "Self-score hook strength, eye contact, vocal energy & conclusion"}]}]}, {"id": "web-html", "cat": "web", "name": "HTML", "tag": "Structure & Semantics", "note": "", "checkpoints": [{"id": "web-html-cp1", "title": "Document Skeleton & Core Tags", "subs": [{"id": "web-html-cp1-s1", "text": "Set up <!DOCTYPE html>, <html>, <head>, meta viewport & <body>"}, {"id": "web-html-cp1-s2", "text": "Build headings (h1–h6), paragraphs, emphasis, quotes & code tags"}, {"id": "web-html-cp1-s3", "text": "Create ordered, unordered & nested definition lists cleanly"}]}, {"id": "web-html-cp2", "title": "Links, Media & Semantic Layout", "subs": [{"id": "web-html-cp2-s1", "text": "Build relative/anchor/external links with accessible labels"}, {"id": "web-html-cp2-s2", "text": "Embed responsive images (alt text, lazy load), audio & video"}, {"id": "web-html-cp2-s3", "text": "Structure a page with header, nav, main, section, article, aside, footer"}]}, {"id": "web-html-cp3", "title": "Tables & Accessible Forms", "subs": [{"id": "web-html-cp3-s1", "text": "Code a styled data table with thead, tbody, scope & colspan/rowspan"}, {"id": "web-html-cp3-s2", "text": "Build a form with label-input pairs, email, number, select & textarea"}, {"id": "web-html-cp3-s3", "text": "Add native HTML5 validation (required, pattern, minlength, placeholder)"}]}, {"id": "web-html-cp4", "title": "SEO & Mini Capstone Page", "subs": [{"id": "web-html-cp4-s1", "text": "Add meta description, favicon & Open Graph basics to <head>"}, {"id": "web-html-cp4-s2", "text": "Audit structure for accessibility (alt texts, heading order, contrast)"}, {"id": "web-html-cp4-s3", "text": "Build & publish a personal study-profile HTML page on GitHub Pages"}]}]}, {"id": "web-css", "cat": "web", "name": "CSS", "tag": "Layout & Polish", "note": "", "checkpoints": [{"id": "web-css-cp1", "title": "Selectors, Colors & Box Model", "subs": [{"id": "web-css-cp1-s1", "text": "Practice class/ID/attribute/pseudo-class selectors & specificity"}, {"id": "web-css-cp1-s2", "text": "Master margin, border, padding, content & box-sizing: border-box"}, {"id": "web-css-cp1-s3", "text": "Set up CSS custom properties (:root variables) & typography scale"}]}, {"id": "web-css-cp2", "title": "Flexbox & CSS Grid", "subs": [{"id": "web-css-cp2-s1", "text": "Build a navbar & centered card row using Flexbox alignment"}, {"id": "web-css-cp2-s2", "text": "Create a 2D dashboard layout using CSS Grid & grid-template-areas"}, {"id": "web-css-cp2-s3", "text": "Combine Grid page shell with Flexbox micro-components cleanly"}]}, {"id": "web-css-cp3", "title": "Responsive Design & Units", "subs": [{"id": "web-css-cp3-s1", "text": "Replace fixed pixels with rem, %, vw/vh & clamp() fluid sizing"}, {"id": "web-css-cp3-s2", "text": "Write mobile-first @media queries for phone, tablet & desktop"}, {"id": "web-css-cp3-s3", "text": "Fix overflow issues & test layout inside browser DevTools device mode"}]}, {"id": "web-css-cp4", "title": "Motion & Theme Polish", "subs": [{"id": "web-css-cp4-s1", "text": "Add hover transitions, subtle box-shadows & glassmorphism borders"}, {"id": "web-css-cp4-s2", "text": "Create 2 smooth @keyframes animations honoring reduced-motion"}, {"id": "web-css-cp4-s3", "text": "Build a polished dark/light toggle stylesheet for your HTML profile"}]}]}, {"id": "web-js", "cat": "web", "name": "JavaScript", "tag": "Interactivity", "note": "", "checkpoints": [{"id": "web-js-cp1", "title": "Language Fundamentals", "subs": [{"id": "web-js-cp1-s1", "text": "Practice let/const, data types, operators & template literals"}, {"id": "web-js-cp1-s2", "text": "Master if/else, switch, for/while loops & arrow functions"}, {"id": "web-js-cp1-s3", "text": "Work comfortably with arrays (map, filter, reduce) & objects"}]}, {"id": "web-js-cp2", "title": "DOM & Event Handling", "subs": [{"id": "web-js-cp2-s1", "text": "Select & update elements via querySelector, textContent & classList"}, {"id": "web-js-cp2-s2", "text": "Wire click, input, submit & keyboard event listeners cleanly"}, {"id": "web-js-cp2-s3", "text": "Build dynamic list rendering (add, check, filter, delete items)"}]}, {"id": "web-js-cp3", "title": "State, Storage & Modules", "subs": [{"id": "web-js-cp3-s1", "text": "Save & restore JSON objects using localStorage safely"}, {"id": "web-js-cp3-s2", "text": "Practice destructuring, spread syntax & error handling (try/catch)"}, {"id": "web-js-cp3-s3", "text": "Refactor logic into clean, reusable helper functions"}]}, {"id": "web-js-cp4", "title": "Async JS & Mini Web App", "subs": [{"id": "web-js-cp4-s1", "text": "Understand Promises, async/await & fetch() JSON API requests"}, {"id": "web-js-cp4-s2", "text": "Show loading & friendly error states in the UI"}, {"id": "web-js-cp4-s3", "text": "Ship a working interactive tracker/quiz app pushed to GitHub"}]}]}, {"id": "web-php", "cat": "web", "name": "PHP", "tag": "Server-Side", "note": "", "checkpoints": [{"id": "web-php-cp1", "title": "Environment & Core Syntax", "subs": [{"id": "web-php-cp1-s1", "text": "Install local PHP server (XAMPP/Laragon/built-in php -S) & run Hello World"}, {"id": "web-php-cp1-s2", "text": "Practice variables, associative arrays, loops & string functions"}, {"id": "web-php-cp1-s3", "text": "Write reusable functions & split layout with include/require"}]}, {"id": "web-php-cp2", "title": "Forms, Validation & Security", "subs": [{"id": "web-php-cp2-s1", "text": "Handle GET vs POST requests safely from an HTML form"}, {"id": "web-php-cp2-s2", "text": "Sanitize & escape output with htmlspecialchars() to stop XSS"}, {"id": "web-php-cp2-s3", "text": "Implement server-side validation messages & sticky form values"}]}, {"id": "web-php-cp3", "title": "Sessions, Files & MySQL/PDO", "subs": [{"id": "web-php-cp3-s1", "text": "Manage login/preferences state using PHP sessions & cookies"}, {"id": "web-php-cp3-s2", "text": "Read/write a simple JSON or CSV file log on the server"}, {"id": "web-php-cp3-s3", "text": "Connect to MySQL using PDO prepared statements (prevent SQL injection)"}, {"id": "web-php-cp3-s4", "text": "Build a tiny Create-Read-Update-Delete (CRUD) notes mini-app"}]}]}, {"id": "web-cpp", "cat": "web", "name": "C++", "tag": "Core CS & Speed", "note": "", "checkpoints": [{"id": "web-cpp-cp1", "title": "Basics & Control Flow", "subs": [{"id": "web-cpp-cp1-s1", "text": "Set up compiler (g++/MinGW/VS Code) & compile first C++ program"}, {"id": "web-cpp-cp1-s2", "text": "Master types, cin/cout, conditionals, loops & functions"}, {"id": "web-cpp-cp1-s3", "text": "Solve 5 beginner logic exercises (primes, patterns, palindrome)"}]}, {"id": "web-cpp-cp2", "title": "Arrays, Pointers & Memory", "subs": [{"id": "web-cpp-cp2-s1", "text": "Work with fixed arrays, std::string & passing by reference"}, {"id": "web-cpp-cp2-s2", "text": "Understand memory addresses, pointers & stack vs heap basics"}, {"id": "web-cpp-cp2-s3", "text": "Avoid off-by-one bugs & practice debugging step-by-step"}]}, {"id": "web-cpp-cp3", "title": "OOP & STL Essentials", "subs": [{"id": "web-cpp-cp3-s1", "text": "Create classes with constructors, getters/setters & encapsulation"}, {"id": "web-cpp-cp3-s2", "text": "Practice inheritance, virtual functions & simple polymorphism"}, {"id": "web-cpp-cp3-s3", "text": "Use std::vector, std::map, std::sort & range-based loops"}]}, {"id": "web-cpp-cp4", "title": "Mini Console Project", "subs": [{"id": "web-cpp-cp4-s1", "text": "Build a menu-driven Task or Score Manager saving to a text file"}, {"id": "web-cpp-cp4-s2", "text": "Refactor code into headers (.h) and source (.cpp) files"}]}]}, {"id": "game-blender", "cat": "game", "name": "Blender", "tag": "3D Modeling", "note": "", "checkpoints": [{"id": "game-blender-cp1", "title": "Interface & Navigation", "subs": [{"id": "game-blender-cp1-s1", "text": "Install Blender, master orbit/pan/zoom & viewport shading modes"}, {"id": "game-blender-cp1-s2", "text": "Practice Grab (G), Rotate (R), Scale (S) & local vs global axes"}, {"id": "game-blender-cp1-s3", "text": "Set up origin points, snapping & clean scene collections"}]}, {"id": "game-blender-cp2", "title": "Edit Mode & Box Modeling", "subs": [{"id": "game-blender-cp2-s1", "text": "Practice extrude, inset, bevel, loop cut & knife tools"}, {"id": "game-blender-cp2-s2", "text": "Use Mirror, Array, Solidify & Subdivision Surface modifiers"}, {"id": "game-blender-cp2-s3", "text": "Model 3 clean low-poly props (crate, lamp, potion or sci-fi panel)"}]}, {"id": "game-blender-cp3", "title": "Topology, Cameras & First Render", "subs": [{"id": "game-blender-cp3-s1", "text": "Fix flipped normals, non-manifold edges & apply scale (Ctrl+A)"}, {"id": "game-blender-cp3-s2", "text": "Set up 3-point lighting, camera focal length & depth of field"}, {"id": "game-blender-cp3-s3", "text": "Render a clean turntable/still image in EEVEE or Cycles"}]}]}, {"id": "game-cs", "cat": "game", "name": "C#", "tag": "Unity Scripting", "note": "", "checkpoints": [{"id": "game-cs-cp1", "title": "Core Syntax & Logic", "subs": [{"id": "game-cs-cp1-s1", "text": "Master types, variables, operators, if/switch & loops in C#"}, {"id": "game-cs-cp1-s2", "text": "Write clean methods with parameters, return types & scope"}, {"id": "game-cs-cp1-s3", "text": "Practice List<T>, Dictionary<K,V>, arrays & LINQ basics"}]}, {"id": "game-cs-cp2", "title": "Object-Oriented C#", "subs": [{"id": "game-cs-cp2-s1", "text": "Build classes, properties, constructors & access modifiers"}, {"id": "game-cs-cp2-s2", "text": "Use inheritance, abstract classes & interfaces for game entities"}, {"id": "game-cs-cp2-s3", "text": "Learn delegates, events & decoupled messaging patterns"}]}, {"id": "game-cs-cp3", "title": "Unity-Specific Scripting", "subs": [{"id": "game-cs-cp3-s1", "text": "Understand MonoBehaviour lifecycle: Awake, Start, Update, FixedUpdate"}, {"id": "game-cs-cp3-s2", "text": "Control Transform, Vector3, Time.deltaTime & Quaternion rotation"}, {"id": "game-cs-cp3-s3", "text": "Trigger coroutines, raycasts & SerializeField inspector tuning"}]}]}, {"id": "game-unity", "cat": "game", "name": "Unity", "tag": "Game Engine", "note": "", "checkpoints": [{"id": "game-unity-cp1", "title": "Editor & Scene Fundamentals", "subs": [{"id": "game-unity-cp1-s1", "text": "Install Unity Hub + LTS editor & create a clean 3D project"}, {"id": "game-unity-cp1-s2", "text": "Master Hierarchy, Inspector, Project, Prefabs & nested objects"}, {"id": "game-unity-cp1-s3", "text": "Import FBX/GLTF props from Blender with correct scale & pivot"}]}, {"id": "game-unity-cp2", "title": "Movement, Physics & Input", "subs": [{"id": "game-unity-cp2-s1", "text": "Set up Rigidbody, Colliders, triggers & physics materials"}, {"id": "game-unity-cp2-s2", "text": "Code smooth player movement, jumping & camera follow script"}, {"id": "game-unity-cp2-s3", "text": "Configure Unity Input System actions cleanly"}]}, {"id": "game-unity-cp3", "title": "UI, Audio & Playable Loop", "subs": [{"id": "game-unity-cp3-s1", "text": "Create Canvas HUD (score, timer, health) with TextMeshPro"}, {"id": "game-unity-cp3-s2", "text": "Add sound effects, background ambience & Animator state transitions"}, {"id": "game-unity-cp3-s3", "text": "Build & export a playable 1-level Windows mini-prototype"}]}]}, {"id": "game-tex", "cat": "game", "name": "Texturing", "tag": "UVs & PBR Maps", "note": "", "checkpoints": [{"id": "game-tex-cp1", "title": "UV Unwrapping Foundations", "subs": [{"id": "game-tex-cp1-s1", "text": "Mark seams logically on a prop & run Unwrap in Blender"}, {"id": "game-tex-cp1-s2", "text": "Check texel density with a UV checkerboard grid (avoid stretching)"}, {"id": "game-tex-cp1-s3", "text": "Pack UV islands efficiently with clean margin padding"}]}, {"id": "game-tex-cp2", "title": "PBR Workflow & Maps", "subs": [{"id": "game-tex-cp2-s1", "text": "Understand Albedo (Base Color), Roughness, Metallic & Normal maps"}, {"id": "game-tex-cp2-s2", "text": "Build procedural wood, metal & concrete shaders with Noise/Bump nodes"}, {"id": "game-tex-cp2-s3", "text": "Layer edge wear, dust & subtle ambient occlusion variation"}]}, {"id": "game-tex-cp3", "title": "Baking & Engine Export", "subs": [{"id": "game-tex-cp3-s1", "text": "Bake high-to-low-poly normal & diffuse/roughness maps cleanly"}, {"id": "game-tex-cp3-s2", "text": "Create seamless tiling texture & test across repeated plane"}, {"id": "game-tex-cp3-s3", "text": "Hook up PBR textures inside Unity Material Inspector & verify sheen"}]}]}, {"id": "game-real", "cat": "game", "name": "Making Realistic", "tag": "Lighting & Realism", "note": "", "checkpoints": [{"id": "game-real-cp1", "title": "Real-World Scale & Imperfections", "subs": [{"id": "game-real-cp1-s1", "text": "Audit asset proportions against real-life metric measurements"}, {"id": "game-real-cp1-s2", "text": "Add chamfered/beveled edges (nothing in nature is infinitely sharp)"}, {"id": "game-real-cp1-s3", "text": "Break up flat surfaces with grime, fingerprints & micro-scratches"}]}, {"id": "game-real-cp2", "title": "Lighting, Atmospherics & Shaders", "subs": [{"id": "game-real-cp2-s1", "text": "Light a scene with realistic HDRI + physical sun/sky temperature"}, {"id": "game-real-cp2-s2", "text": "Configure Unity light baking / reflection probes / soft shadows"}, {"id": "game-real-cp2-s3", "text": "Tune subsurface scattering, glass refraction & metallic reflections"}]}, {"id": "game-real-cp3", "title": "Post-Processing & Showcase", "subs": [{"id": "game-real-cp3-s1", "text": "Add subtle ACES tonemapping, bloom, vignette & color grading"}, {"id": "game-real-cp3-s2", "text": "Optimize draw calls, texture resolution & LODs for smooth FPS"}, {"id": "game-real-cp3-s3", "text": "Capture 3 photorealistic beauty shots + short camera pan reel"}]}]}], "schedule": {"2027-01-01": {"date": "2027-01-01", "title": "Launch Day · Mission Start", "phase": "Month 1: Economy Sprint", "tasks": ["eco-forex-pl-cp1-s1", "al-math-cp1-s1"], "tip": ""}, "2027-01-02": {"date": "2027-01-02", "title": "Forex Concepts & A/L Steady", "phase": "Month 1: Economy Sprint", "tasks": ["eco-forex-pl-cp1-s2", "al-phys-cp1-s1", "comm-eng-cp1-s1"], "tip": ""}, "2027-01-03": {"date": "2027-01-03", "title": "Forex Concepts & A/L Steady", "phase": "Month 1: Economy Sprint", "tasks": ["eco-forex-pl-cp1-s3", "al-ict-cp1-s1", "comm-eng-cp1-s2"], "tip": "Light Sunday: catch up on any unchecked boxes from this week, organize notes, and rest well."}, "2027-01-04": {"date": "2027-01-04", "title": "Forex Concepts & A/L Steady", "phase": "Month 1: Economy Sprint", "tasks": ["eco-forex-pl-cp2-s1"], "tip": ""}, "2027-01-05": {"date": "2027-01-05", "title": "Forex Concepts & A/L Steady", "phase": "Month 1: Economy Sprint", "tasks": ["eco-forex-pl-cp2-s2"], "tip": ""}, "2027-01-06": {"date": "2027-01-06", "title": "Forex Concepts & A/L Steady", "phase": "Month 1: Economy Sprint", "tasks": ["eco-forex-pl-cp2-s3", "al-math-cp1-s2", "comm-eng-cp1-s3"], "tip": ""}, "2027-01-07": {"date": "2027-01-07", "title": "Forex Concepts & A/L Steady", "phase": "Month 1: Economy Sprint", "tasks": ["eco-forex-pl-cp3-s1", "al-phys-cp1-s2", "al-ict-cp1-s2"], "tip": "Weekly Mini-Check: re-read Forex/Fiverr notes and practice 20 mins of A/L past-paper questions."}, "2027-01-08": {"date": "2027-01-08", "title": "Forex Concepts & A/L Steady", "phase": "Month 1: Economy Sprint", "tasks": ["eco-forex-pl-cp3-s2", "web-html-cp1-s1"], "tip": ""}, "2027-01-09": {"date": "2027-01-09", "title": "Forex Concepts & A/L Steady", "phase": "Month 1: Economy Sprint", "tasks": ["eco-forex-pl-cp3-s3"], "tip": ""}, "2027-01-10": {"date": "2027-01-10", "title": "Forex Concepts & A/L Steady", "phase": "Month 1: Economy Sprint", "tasks": ["eco-forex-pl-cp4-s1", "web-html-cp1-s2", "comm-eng-cp2-s1"], "tip": "Light Sunday: catch up on any unchecked boxes from this week, organize notes, and rest well."}, "2027-01-11": {"date": "2027-01-11", "title": "Forex Concepts & A/L Steady", "phase": "Month 1: Economy Sprint", "tasks": ["eco-forex-pl-cp4-s2", "al-math-cp1-s3"], "tip": ""}, "2027-01-12": {"date": "2027-01-12", "title": "Forex Concepts & A/L Steady", "phase": "Month 1: Economy Sprint", "tasks": ["eco-forex-pl-cp4-s3", "al-phys-cp1-s3", "web-html-cp1-s3"], "tip": ""}, "2027-01-13": {"date": "2027-01-13", "title": "Forex Concepts & A/L Steady", "phase": "Month 1: Economy Sprint", "tasks": ["eco-forex-buy-cp1-s1", "comm-eng-cp2-s2"], "tip": ""}, "2027-01-14": {"date": "2027-01-14", "title": "Forex Concepts & A/L Steady", "phase": "Month 1: Economy Sprint", "tasks": ["eco-forex-buy-cp1-s2", "al-ict-cp1-s3", "web-html-cp2-s1"], "tip": "Weekly Mini-Check: re-read Forex/Fiverr notes and practice 20 mins of A/L past-paper questions."}, "2027-01-15": {"date": "2027-01-15", "title": "HTML Foundations & A/L", "phase": "Month 1: Economy Sprint", "tasks": ["al-math-cp2-s1"], "tip": ""}, "2027-01-16": {"date": "2027-01-16", "title": "Fiverr + Course Prep & HTML", "phase": "Month 1: Economy Sprint", "tasks": ["eco-forex-buy-cp1-s3", "al-phys-cp2-s1", "web-html-cp2-s2"], "tip": ""}, "2027-01-17": {"date": "2027-01-17", "title": "Fiverr + Course Prep & HTML", "phase": "Month 1: Economy Sprint", "tasks": ["eco-forex-buy-cp2-s1", "comm-eng-cp2-s3"], "tip": "Light Sunday: catch up on any unchecked boxes from this week, organize notes, and rest well."}, "2027-01-18": {"date": "2027-01-18", "title": "Fiverr + Course Prep & HTML", "phase": "Month 1: Economy Sprint", "tasks": ["eco-forex-buy-cp2-s2", "web-html-cp2-s3"], "tip": ""}, "2027-01-19": {"date": "2027-01-19", "title": "Fiverr + Course Prep & HTML", "phase": "Month 1: Economy Sprint", "tasks": ["eco-forex-buy-cp2-s3"], "tip": ""}, "2027-01-20": {"date": "2027-01-20", "title": "Fiverr + Course Prep & HTML", "phase": "Month 1: Economy Sprint", "tasks": ["eco-fiverr-cp1-s1", "al-math-cp2-s2", "web-html-cp3-s1", "game-blender-cp1-s1", "comm-eng-cp3-s1"], "tip": ""}, "2027-01-21": {"date": "2027-01-21", "title": "Fiverr + Course Prep & HTML", "phase": "Month 1: Economy Sprint", "tasks": ["eco-fiverr-cp1-s2", "al-phys-cp2-s2", "al-ict-cp1-s4"], "tip": "Weekly Mini-Check: re-read Forex/Fiverr notes and practice 20 mins of A/L past-paper questions."}, "2027-01-22": {"date": "2027-01-22", "title": "Fiverr + Course Prep & HTML", "phase": "Month 1: Economy Sprint", "tasks": ["eco-fiverr-cp1-s3", "web-html-cp3-s2", "game-blender-cp1-s2"], "tip": ""}, "2027-01-23": {"date": "2027-01-23", "title": "Economy Finish Line + 3D Start", "phase": "Month 1: Economy Sprint", "tasks": ["eco-fiverr-cp2-s1"], "tip": ""}, "2027-01-24": {"date": "2027-01-24", "title": "Economy Finish Line + 3D Start", "phase": "Month 1: Economy Sprint", "tasks": ["eco-fiverr-cp2-s2", "web-html-cp3-s3", "game-blender-cp1-s3", "comm-eng-cp3-s2"], "tip": "Light Sunday: catch up on any unchecked boxes from this week, organize notes, and rest well."}, "2027-01-25": {"date": "2027-01-25", "title": "Economy Finish Line + 3D Start", "phase": "Month 1: Economy Sprint", "tasks": ["eco-fiverr-cp2-s3", "al-math-cp2-s3", "al-ict-cp2-s1"], "tip": ""}, "2027-01-26": {"date": "2027-01-26", "title": "Economy Finish Line + 3D Start", "phase": "Month 1: Economy Sprint", "tasks": ["eco-fiverr-cp3-s1", "al-phys-cp2-s3", "web-html-cp4-s1"], "tip": ""}, "2027-01-27": {"date": "2027-01-27", "title": "Economy Finish Line + 3D Start", "phase": "Month 1: Economy Sprint", "tasks": ["eco-fiverr-cp3-s2", "game-blender-cp2-s1", "comm-eng-cp3-s3"], "tip": ""}, "2027-01-28": {"date": "2027-01-28", "title": "Economy Finish Line + 3D Start", "phase": "Month 1: Economy Sprint", "tasks": ["eco-fiverr-cp3-s3", "web-html-cp4-s2"], "tip": "Weekly Mini-Check: re-read Forex/Fiverr notes and practice 20 mins of A/L past-paper questions."}, "2027-01-29": {"date": "2027-01-29", "title": "Economy Finish Line + 3D Start", "phase": "Month 1: Economy Sprint", "tasks": ["game-blender-cp2-s2"], "tip": ""}, "2027-01-30": {"date": "2027-01-30", "title": "Economy Finish Line + 3D Start", "phase": "Month 1: Economy Sprint", "tasks": ["al-phys-cp2-s4", "web-html-cp4-s3"], "tip": ""}, "2027-01-31": {"date": "2027-01-31", "title": "January Checkpoint Review", "phase": "Month 1 Wrap-Up", "tasks": ["comm-pres-cp1-s1"], "tip": "Light Sunday: catch up on any unchecked boxes from this week, organize notes, and rest well."}, "2027-02-01": {"date": "2027-02-01", "title": "Month 2 Kickoff · Build Phase", "phase": "Month 2: Core Dev & A/L", "tasks": ["al-math-cp3-s1", "al-ict-cp2-s2", "web-css-cp1-s1", "game-blender-cp2-s3"], "tip": ""}, "2027-02-02": {"date": "2027-02-02", "title": "CSS Layouts + Blender + A/L", "phase": "Month 2: Core Dev & A/L", "tasks": ["web-css-cp1-s2"], "tip": ""}, "2027-02-03": {"date": "2027-02-03", "title": "CSS Layouts + Blender + A/L", "phase": "Month 2: Core Dev & A/L", "tasks": ["web-css-cp1-s3", "game-blender-cp3-s1", "comm-pres-cp1-s2"], "tip": ""}, "2027-02-04": {"date": "2027-02-04", "title": "CSS Layouts + Blender + A/L", "phase": "Month 2: Core Dev & A/L", "tasks": ["al-phys-cp3-s1", "web-css-cp2-s1"], "tip": ""}, "2027-02-05": {"date": "2027-02-05", "title": "CSS Layouts + Blender + A/L", "phase": "Month 2: Core Dev & A/L", "tasks": ["al-math-cp3-s2", "web-css-cp2-s2"], "tip": ""}, "2027-02-06": {"date": "2027-02-06", "title": "CSS Layouts + Blender + A/L", "phase": "Month 2: Core Dev & A/L", "tasks": ["web-css-cp2-s3", "game-blender-cp3-s2", "game-cs-cp1-s1", "comm-pres-cp1-s3"], "tip": ""}, "2027-02-07": {"date": "2027-02-07", "title": "CSS Layouts + Blender + A/L", "phase": "Month 2: Core Dev & A/L", "tasks": ["game-cs-cp1-s2"], "tip": "Light Sunday: catch up on any unchecked boxes from this week, organize notes, and rest well."}, "2027-02-08": {"date": "2027-02-08", "title": "CSS Layouts + Blender + A/L", "phase": "Month 2: Core Dev & A/L", "tasks": ["al-ict-cp2-s3", "web-css-cp3-s1", "game-blender-cp3-s3"], "tip": ""}, "2027-02-09": {"date": "2027-02-09", "title": "CSS Layouts + Blender + A/L", "phase": "Month 2: Core Dev & A/L", "tasks": ["al-phys-cp3-s2", "web-css-cp3-s2", "game-cs-cp1-s3"], "tip": ""}, "2027-02-10": {"date": "2027-02-10", "title": "CSS Layouts + Blender + A/L", "phase": "Month 2: Core Dev & A/L", "tasks": ["al-math-cp3-s3", "web-css-cp3-s3", "comm-pres-cp2-s1"], "tip": ""}, "2027-02-11": {"date": "2027-02-11", "title": "CSS Layouts + Blender + A/L", "phase": "Month 2: Core Dev & A/L", "tasks": ["web-css-cp4-s1", "game-cs-cp2-s1"], "tip": ""}, "2027-02-12": {"date": "2027-02-12", "title": "CSS Layouts + Blender + A/L", "phase": "Month 2: Core Dev & A/L", "tasks": ["web-css-cp4-s2"], "tip": ""}, "2027-02-13": {"date": "2027-02-13", "title": "CSS Layouts + Blender + A/L", "phase": "Month 2: Core Dev & A/L", "tasks": ["web-css-cp4-s3", "web-js-cp1-s1", "game-cs-cp2-s2", "comm-pres-cp2-s2"], "tip": ""}, "2027-02-14": {"date": "2027-02-14", "title": "CSS Layouts + Blender + A/L", "phase": "Month 2: Core Dev & A/L", "tasks": ["web-js-cp1-s2"], "tip": "Light Sunday: catch up on any unchecked boxes from this week, organize notes, and rest well."}, "2027-02-15": {"date": "2027-02-15", "title": "JavaScript + C#/Unity + A/L", "phase": "Month 2: Core Dev & A/L", "tasks": ["al-math-cp3-s4", "al-ict-cp2-s4", "web-js-cp1-s3", "game-cs-cp2-s3"], "tip": ""}, "2027-02-16": {"date": "2027-02-16", "title": "JavaScript + C#/Unity + A/L", "phase": "Month 2: Core Dev & A/L", "tasks": ["al-phys-cp3-s3"], "tip": ""}, "2027-02-17": {"date": "2027-02-17", "title": "JavaScript + C#/Unity + A/L", "phase": "Month 2: Core Dev & A/L", "tasks": ["web-js-cp2-s1", "game-cs-cp3-s1", "comm-pres-cp2-s3"], "tip": ""}, "2027-02-18": {"date": "2027-02-18", "title": "JavaScript + C#/Unity + A/L", "phase": "Month 2: Core Dev & A/L", "tasks": ["web-js-cp2-s2", "game-unity-cp1-s1"], "tip": ""}, "2027-02-19": {"date": "2027-02-19", "title": "JavaScript + C#/Unity + A/L", "phase": "Month 2: Core Dev & A/L", "tasks": ["al-math-cp4-s1", "web-js-cp2-s3", "game-cs-cp3-s2"], "tip": ""}, "2027-02-20": {"date": "2027-02-20", "title": "JavaScript + C#/Unity + A/L", "phase": "Month 2: Core Dev & A/L", "tasks": ["al-phys-cp3-s4", "game-unity-cp1-s2", "comm-pres-cp3-s1"], "tip": ""}, "2027-02-21": {"date": "2027-02-21", "title": "JavaScript + C#/Unity + A/L", "phase": "Month 2: Core Dev & A/L", "tasks": ["al-ict-cp3-s1", "web-js-cp3-s1", "game-cs-cp3-s3"], "tip": "Light Sunday: catch up on any unchecked boxes from this week, organize notes, and rest well."}, "2027-02-22": {"date": "2027-02-22", "title": "JavaScript + C#/Unity + A/L", "phase": "Month 2: Core Dev & A/L", "tasks": ["web-js-cp3-s2", "game-unity-cp1-s3"], "tip": ""}, "2027-02-23": {"date": "2027-02-23", "title": "JavaScript + C#/Unity + A/L", "phase": "Month 2: Core Dev & A/L", "tasks": ["web-js-cp3-s3"], "tip": ""}, "2027-02-24": {"date": "2027-02-24", "title": "JavaScript + C#/Unity + A/L", "phase": "Month 2: Core Dev & A/L", "tasks": ["al-math-cp4-s2", "game-unity-cp2-s1", "comm-pres-cp3-s2"], "tip": ""}, "2027-02-25": {"date": "2027-02-25", "title": "JavaScript + C#/Unity + A/L", "phase": "Month 2: Core Dev & A/L", "tasks": ["al-phys-cp4-s1", "web-js-cp4-s1"], "tip": ""}, "2027-02-26": {"date": "2027-02-26", "title": "JavaScript + C#/Unity + A/L", "phase": "Month 2: Core Dev & A/L", "tasks": ["web-js-cp4-s2", "game-unity-cp2-s2"], "tip": ""}, "2027-02-27": {"date": "2027-02-27", "title": "JavaScript + C#/Unity + A/L", "phase": "Month 2: Core Dev & A/L", "tasks": ["web-js-cp4-s3", "comm-pres-cp3-s3"], "tip": ""}, "2027-02-28": {"date": "2027-02-28", "title": "February Milestone Check", "phase": "Month 2 Wrap-Up", "tasks": ["al-ict-cp3-s2", "game-unity-cp2-s3"], "tip": "Light Sunday: catch up on any unchecked boxes from this week, organize notes, and rest well."}, "2027-03-01": {"date": "2027-03-01", "title": "Month 3 Kickoff · Mastery", "phase": "Month 3: Realism & Capstone", "tasks": ["web-php-cp1-s1"], "tip": ""}, "2027-03-02": {"date": "2027-03-02", "title": "PHP + Unity/Texturing + A/L", "phase": "Month 3: Realism & Capstone", "tasks": ["al-phys-cp4-s2", "web-php-cp1-s2", "game-unity-cp3-s1"], "tip": ""}, "2027-03-03": {"date": "2027-03-03", "title": "PHP + Unity/Texturing + A/L", "phase": "Month 3: Realism & Capstone", "tasks": ["al-math-cp4-s3", "comm-speech-cp1-s1"], "tip": ""}, "2027-03-04": {"date": "2027-03-04", "title": "PHP + Unity/Texturing + A/L", "phase": "Month 3: Realism & Capstone", "tasks": ["web-php-cp1-s3", "game-unity-cp3-s2"], "tip": ""}, "2027-03-05": {"date": "2027-03-05", "title": "PHP + Unity/Texturing + A/L", "phase": "Month 3: Realism & Capstone", "tasks": ["web-php-cp2-s1"], "tip": ""}, "2027-03-06": {"date": "2027-03-06", "title": "PHP + Unity/Texturing + A/L", "phase": "Month 3: Realism & Capstone", "tasks": ["al-phys-cp4-s3", "game-unity-cp3-s3", "comm-speech-cp1-s2"], "tip": ""}, "2027-03-07": {"date": "2027-03-07", "title": "PHP + Unity/Texturing + A/L", "phase": "Month 3: Realism & Capstone", "tasks": ["al-ict-cp3-s3", "web-php-cp2-s2", "game-tex-cp1-s1", "comm-speech-cp1-s3"], "tip": "Light Sunday: catch up on any unchecked boxes from this week, organize notes, and rest well."}, "2027-03-08": {"date": "2027-03-08", "title": "PHP + Unity/Texturing + A/L", "phase": "Month 3: Realism & Capstone", "tasks": ["al-math-cp4-s4", "game-tex-cp1-s2"], "tip": ""}, "2027-03-09": {"date": "2027-03-09", "title": "PHP + Unity/Texturing + A/L", "phase": "Month 3: Realism & Capstone", "tasks": ["web-php-cp2-s3", "game-tex-cp1-s3"], "tip": ""}, "2027-03-10": {"date": "2027-03-10", "title": "PHP + Unity/Texturing + A/L", "phase": "Month 3: Realism & Capstone", "tasks": ["web-php-cp3-s1"], "tip": ""}, "2027-03-11": {"date": "2027-03-11", "title": "PHP + Unity/Texturing + A/L", "phase": "Month 3: Realism & Capstone", "tasks": ["al-phys-cp5-s1", "al-ict-cp4-s1", "game-tex-cp2-s1"], "tip": ""}, "2027-03-12": {"date": "2027-03-12", "title": "PHP + Unity/Texturing + A/L", "phase": "Month 3: Realism & Capstone", "tasks": ["al-math-cp5-s1", "web-php-cp3-s2", "game-tex-cp2-s2"], "tip": ""}, "2027-03-13": {"date": "2027-03-13", "title": "PHP + Unity/Texturing + A/L", "phase": "Month 3: Realism & Capstone", "tasks": ["web-php-cp3-s3", "comm-speech-cp2-s1"], "tip": ""}, "2027-03-14": {"date": "2027-03-14", "title": "PHP + Unity/Texturing + A/L", "phase": "Month 3: Realism & Capstone", "tasks": ["game-tex-cp2-s3", "comm-speech-cp2-s2"], "tip": "Light Sunday: catch up on any unchecked boxes from this week, organize notes, and rest well."}, "2027-03-15": {"date": "2027-03-15", "title": "PHP + Unity/Texturing + A/L", "phase": "Month 3: Realism & Capstone", "tasks": ["web-php-cp3-s4", "web-cpp-cp1-s1", "game-tex-cp3-s1"], "tip": ""}, "2027-03-16": {"date": "2027-03-16", "title": "PHP + Unity/Texturing + A/L", "phase": "Month 3: Realism & Capstone", "tasks": ["al-phys-cp5-s2", "web-cpp-cp1-s2"], "tip": ""}, "2027-03-17": {"date": "2027-03-17", "title": "C++ + Realistic 3D + Finals", "phase": "Month 3: Realism & Capstone", "tasks": ["al-math-cp5-s2", "game-tex-cp3-s2"], "tip": ""}, "2027-03-18": {"date": "2027-03-18", "title": "C++ + Realistic 3D + Finals", "phase": "Month 3: Realism & Capstone", "tasks": ["al-ict-cp4-s2", "web-cpp-cp1-s3", "game-tex-cp3-s3", "game-real-cp1-s1"], "tip": ""}, "2027-03-19": {"date": "2027-03-19", "title": "C++ + Realistic 3D + Finals", "phase": "Month 3: Realism & Capstone", "tasks": ["web-cpp-cp2-s1", "game-real-cp1-s2"], "tip": ""}, "2027-03-20": {"date": "2027-03-20", "title": "C++ + Realistic 3D + Finals", "phase": "Month 3: Realism & Capstone", "tasks": ["al-phys-cp5-s3", "comm-speech-cp2-s3"], "tip": ""}, "2027-03-21": {"date": "2027-03-21", "title": "C++ + Realistic 3D + Finals", "phase": "Month 3: Realism & Capstone", "tasks": ["web-cpp-cp2-s2", "game-real-cp1-s3", "comm-speech-cp3-s1"], "tip": "Light Sunday: catch up on any unchecked boxes from this week, organize notes, and rest well."}, "2027-03-22": {"date": "2027-03-22", "title": "C++ + Realistic 3D + Finals", "phase": "Month 3: Realism & Capstone", "tasks": ["al-math-cp5-s3", "web-cpp-cp2-s3", "game-real-cp2-s1"], "tip": ""}, "2027-03-23": {"date": "2027-03-23", "title": "C++ + Realistic 3D + Finals", "phase": "Month 3: Realism & Capstone", "tasks": [], "tip": ""}, "2027-03-24": {"date": "2027-03-24", "title": "C++ + Realistic 3D + Finals", "phase": "Month 3: Realism & Capstone", "tasks": ["web-cpp-cp3-s1", "game-real-cp2-s2"], "tip": ""}, "2027-03-25": {"date": "2027-03-25", "title": "C++ + Realistic 3D + Finals", "phase": "Month 3: Realism & Capstone", "tasks": ["al-phys-cp5-s4", "al-ict-cp4-s3", "web-cpp-cp3-s2", "game-real-cp2-s3"], "tip": ""}, "2027-03-26": {"date": "2027-03-26", "title": "C++ + Realistic 3D + Finals", "phase": "Month 3: Realism & Capstone", "tasks": ["al-math-cp5-s4"], "tip": ""}, "2027-03-27": {"date": "2027-03-27", "title": "C++ + Realistic 3D + Finals", "phase": "Month 3: Realism & Capstone", "tasks": ["web-cpp-cp3-s3", "game-real-cp3-s1", "comm-speech-cp3-s2"], "tip": ""}, "2027-03-28": {"date": "2027-03-28", "title": "C++ + Realistic 3D + Finals", "phase": "Month 3: Realism & Capstone", "tasks": ["web-cpp-cp4-s1", "game-real-cp3-s2", "comm-speech-cp3-s3"], "tip": "Light Sunday: catch up on any unchecked boxes from this week, organize notes, and rest well."}, "2027-03-29": {"date": "2027-03-29", "title": "C++ + Realistic 3D + Finals", "phase": "Month 3: Realism & Capstone", "tasks": [], "tip": ""}, "2027-03-30": {"date": "2027-03-30", "title": "C++ + Realistic 3D + Finals", "phase": "Month 3: Realism & Capstone", "tasks": ["web-cpp-cp4-s2", "game-real-cp3-s3"], "tip": ""}, "2027-03-31": {"date": "2027-03-31", "title": "90-Day Final Showcase", "phase": "Quarter 1 Complete", "tasks": [], "tip": "Celebrate 90 days! Record a final reflection video and export a JSON backup of your completed roadmap."}}};
+const STORAGE_KEY = "questboard_2027_v1";
+
+// Lookups
+const catMap = Object.fromEntries(APP_DATA.categories.map(c => [c.id, c]));
+const skillMap = Object.fromEntries(APP_DATA.skills.map(s => [s.id, s]));
+const subInfoMap = {};
+const subToDayMap = {};
+
+APP_DATA.skills.forEach(sk => {
+  sk.checkpoints.forEach(cp => {
+    cp.subs.forEach(sub => {
+      subInfoMap[sub.id] = {
+        id: sub.id,
+        text: sub.text,
+        cpId: cp.id,
+        cpTitle: cp.title,
+        skillId: sk.id,
+        skillName: sk.name,
+        cat: sk.cat,
+        totalSubsInCp: cp.subs.length
+      };
+    });
+  });
+});
+
+const allDates = Object.keys(APP_DATA.schedule).sort();
+allDates.forEach(iso => {
+  APP_DATA.schedule[iso].tasks.forEach(tid => {
+    subToDayMap[tid] = iso;
+  });
+});
+
+const ALL_SUB_IDS = Object.keys(subInfoMap);
+
+// App State (persisted)
+function defaultState() {
+  return {
+    completed: {},       // { subId: isoDateCompleted }
+    customTasks: {},     // { '2027-01-01': [{id, text, done}] }
+    notes: {},           // { '2027-01-01': 'string' }
+    theme: "obsidian",
+    collapsedSkills: {}, // { skillId: true }
+    openCps: { "web-html-cp1": true, "eco-forex-pl-cp1": true }
+  };
+}
+
+let state = loadState();
+let currentView = "overview";
+let activeMonth = "2027-01";
+let selectedDate = "2027-01-01";
+let activeFilter = "all";
+let searchQuery = "";
+
+// Default selected date to real today if it falls inside Jan–Mar 2027
+const realToday = new Date();
+const realIso = `${realToday.getFullYear()}-${String(realToday.getMonth() + 1).padStart(2, "0")}-${String(realToday.getDate()).padStart(2, "0")}`;
+if (APP_DATA.schedule[realIso]) {
+  selectedDate = realIso;
+  activeMonth = realIso.slice(0, 7);
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    return Object.assign(defaultState(), parsed);
+  } catch {
+    return defaultState();
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    showToast("Storage full — export a JSON backup.");
+  }
+}
+
+// Toast
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+// Confetti burst for completing a Main Checkpoint
+function celebrate() {
+  const canvas = document.getElementById("confettiCanvas");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const colors = ["#06b6d4", "#8b5cf6", "#10b981", "#f59e0b", "#f43f5e", "#facc15"];
+  const parts = Array.from({ length: 65 }, () => ({
+    x: canvas.width / 2 + (Math.random() - 0.5) * 260,
+    y: canvas.height * 0.32,
+    vx: (Math.random() - 0.5) * 11,
+    vy: Math.random() * -11 - 4,
+    size: Math.random() * 6 + 4,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    rot: Math.random() * 360,
+    vr: (Math.random() - 0.5) * 12,
+    life: 85 + Math.random() * 25
+  }));
+  function tick() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = false;
+    parts.forEach(p => {
+      if (p.life <= 0) return;
+      alive = true;
+      p.life--;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.34;
+      p.rot += p.vr;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate((p.rot * Math.PI) / 180);
+      ctx.globalAlpha = Math.max(0, p.life / 85);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+      ctx.restore();
+    });
+    if (alive) requestAnimationFrame(tick);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  tick();
+}
+
+// Progress helpers
+function isDone(subId) { return Boolean(state.completed[subId]); }
+
+function getCheckpointStats(cp) {
+  const total = cp.subs.length;
+  const done = cp.subs.filter(s => isDone(s.id)).length;
+  return { done, total, complete: done === total && total > 0, partial: done > 0 && done < total };
+}
+
+function getSkillStats(sk) {
+  let done = 0, total = 0, cpDone = 0;
+  sk.checkpoints.forEach(cp => {
+    const st = getCheckpointStats(cp);
+    done += st.done;
+    total += st.total;
+    if (st.complete) cpDone++;
+  });
+  return { done, total, pct: total ? Math.round((done / total) * 100) : 0, cpDone, cpTotal: sk.checkpoints.length };
+}
+
+function getCategoryStats(catId) {
+  const sks = APP_DATA.skills.filter(s => s.cat === catId);
+  let done = 0, total = 0;
+  sks.forEach(s => {
+    const st = getSkillStats(s);
+    done += st.done;
+    total += st.total;
+  });
+  return { done, total, pct: total ? Math.round((done / total) * 100) : 0 };
+}
+
+function getOverallStats() {
+  let done = 0, total = ALL_SUB_IDS.length, mainDone = 0, mainTotal = 0;
+  ALL_SUB_IDS.forEach(id => { if (isDone(id)) done++; });
+  APP_DATA.skills.forEach(sk => {
+    sk.checkpoints.forEach(cp => {
+      mainTotal++;
+      if (getCheckpointStats(cp).complete) mainDone++;
+    });
+  });
+  const xp = done * 25 + mainDone * 100;
+  const level = Math.floor(xp / 500) + 1;
+  const ranks = ["Apprentice", "Pathfinder", "Builder", "Scholar", "Architect", "Strategist", "Master", "Legend"];
+  const rankName = ranks[Math.min(level - 1, ranks.length - 1)];
+
+  // Active streak from distinct completion dates (relative to latest completed or real today)
+  const doneDays = new Set(Object.values(state.completed));
+  let streak = 0;
+  if (doneDays.size > 0) {
+    const sortedDone = [...doneDays].sort().reverse();
+    let cursor = new Date(sortedDone[0] + "T12:00:00");
+    while (true) {
+      const iso = `${cursor.getFullYear()}-${String(cursor.getMonth() + 1).padStart(2, "0")}-${String(cursor.getDate()).padStart(2, "0")}`;
+      if (doneDays.has(iso)) {
+        streak++;
+        cursor.setDate(cursor.getDate() - 1);
+      } else break;
+    }
+  }
+  return { done, total, pct: total ? Math.round((done / total) * 100) : 0, mainDone, mainTotal, xp, level, rankName, streak };
+}
+
+function toggleSub(subId, forceVal = null) {
+  const info = subInfoMap[subId];
+  const cp = skillMap[info.skillId].checkpoints.find(c => c.id === info.cpId);
+  const wasCpComplete = getCheckpointStats(cp).complete;
+
+  const target = forceVal !== null ? forceVal : !isDone(subId);
+  if (target) state.completed[subId] = selectedDate || realIso;
+  else delete state.completed[subId];
+
+  const isCpCompleteNow = getCheckpointStats(cp).complete;
+  saveState();
+  renderAll();
+
+  if (!wasCpComplete && isCpCompleteNow) {
+    celebrate();
+    showToast(`🎉 Main Checkpoint Fulfilled: ${cp.title}! (+100 XP)`);
+  }
+}
+
+function toggleMainCheckpoint(skillId, cpId) {
+  const cp = skillMap[skillId].checkpoints.find(c => c.id === cpId);
+  const allDoneNow = getCheckpointStats(cp).complete;
+  cp.subs.forEach(s => {
+    if (allDoneNow) delete state.completed[s.id];
+    else state.completed[s.id] = selectedDate || realIso;
+  });
+  saveState();
+  renderAll();
+  if (!allDoneNow) {
+    celebrate();
+    showToast(`✅ Fulfilled all steps in "${cp.title}"!`);
+  }
+}
+
+// Theme
+function applyTheme(t) {
+  state.theme = t;
+  document.documentElement.setAttribute("data-theme", t);
+  document.getElementById("themeSelect").value = t;
+  saveState();
+}
+
+// Navigation
+function switchView(view) {
+  currentView = view;
+  document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.view === view));
+  document.querySelectorAll(".view-section").forEach(s => s.classList.toggle("active", s.id === `view-${view}`));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  renderAll();
+}
+
+// Format date nicely
+function fmtDate(iso, opts = { weekday: "short", month: "short", day: "numeric", year: "numeric" }) {
+  const d = new Date(iso + "T12:00:00");
+  return d.toLocaleDateString("en-US", opts);
+}
+
+function fmtShortDay(iso) {
+  const d = new Date(iso + "T12:00:00");
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+}
+
+// Escape HTML
+function esc(str) {
+  return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+}
+
+// ============== RENDER DASHBOARD ==============
+function renderDashboard() {
+  const ov = getOverallStats();
+  const eco = getCategoryStats("economy");
+  document.getElementById("statPct").textContent = `${ov.pct}%`;
+  document.getElementById("statSubCount").textContent = `${ov.done} of ${ov.total} sub-checkpoints`;
+  document.getElementById("statMainCp").textContent = `${ov.mainDone}/${ov.mainTotal}`;
+  document.getElementById("statEcoPct").textContent = `${eco.pct}%`;
+  document.getElementById("statStreak").textContent = `${ov.streak}d`;
+  document.getElementById("xpRankLabel").textContent = `LVL ${ov.level} · ${ov.rankName.toUpperCase()}`;
+  document.getElementById("xpNumbersLabel").textContent = `${ov.xp.toLocaleString()} XP · ${ov.done}/${ov.total} Done`;
+  document.getElementById("xpBarFill").style.width = `${ov.pct}%`;
+
+  const remainingDays = Math.max(0, allDates.filter(d => d >= realIso).length);
+  document.getElementById("statDaysLeft").textContent = remainingDays > 0 ? `${remainingDays} roadmap days left` : "90-day plan window complete";
+
+  // 3-Month Phase Cards
+  const phases = [
+    { key: "2027-01", cls: "jan", label: "JANUARY 2027", badge: "Economy Focus", title: "Launch & Economy Sprint", desc: "Complete all Forex + Fiverr learning goals, start daily A/L blocks & kick off HTML/Blender.", color: "#f59e0b" },
+    { key: "2027-02", cls: "feb", label: "FEBRUARY 2027", badge: "Build Phase", title: "Core Web, C# & Unity", desc: "Continuous A/L subjects paired with CSS, JavaScript, C#, Unity basics & presenting reps.", color: "#06b6d4" },
+    { key: "2027-03", cls: "mar", label: "MARCH 2027", badge: "Mastery", title: "PHP, C++ & 3D Realism", desc: "A/L past papers, texturing, realistic lighting, speech delivery & final portfolio showcase.", color: "#8b5cf6" }
+  ];
+  document.getElementById("phaseStrip").innerHTML = phases.map(p => {
+    const tasks = allDates.filter(d => d.startsWith(p.key)).flatMap(d => APP_DATA.schedule[d].tasks);
+    const done = tasks.filter(id => isDone(id)).length;
+    const pct = tasks.length ? Math.round((done / tasks.length) * 100) : 0;
+    return `
+      <div class="phase-card ${p.cls}" data-jump-month="${p.key}">
+        <div class="phase-month">
+          <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--text-dim); font-weight:700;">${p.label}</span>
+          <span class="phase-badge">${p.badge}</span>
+        </div>
+        <div class="phase-title">${p.title}</div>
+        <div class="phase-desc">${p.desc}</div>
+        <div style="display:flex; justify-content:space-between; font-size:0.74rem; font-family:var(--font-mono); margin-bottom:5px; color:var(--text-muted);">
+          <span>${done}/${tasks.length} scheduled tasks</span>
+          <span>${pct}%</span>
+        </div>
+        <div class="mini-bar"><div style="width:${pct}%; background:${p.color};"></div></div>
+      </div>`;
+  }).join("");
+  document.querySelectorAll("[data-jump-month]").forEach(el => {
+    el.addEventListener("click", () => {
+      activeMonth = el.dataset.jumpMonth;
+      selectedDate = `${activeMonth}-01`;
+      switchView("calendar");
+    });
+  });
+
+  // Category SVG Progress Rings
+  const r = 34, circ = 2 * Math.PI * r;
+  document.getElementById("catRingsGrid").innerHTML = APP_DATA.categories.map(cat => {
+    const st = getCategoryStats(cat.id);
+    const offset = circ - (st.pct / 100) * circ;
+    return `
+      <div class="ring-card" style="--ring-color:${cat.color};" data-filter-cat="${cat.id}">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 82 82">
+            <circle cx="41" cy="41" r="${r}" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="7"/>
+            <circle cx="41" cy="41" r="${r}" fill="none" stroke="${cat.color}" stroke-width="7"
+              stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}"
+              style="transition: stroke-dashoffset 0.55s ease;"/>
+          </svg>
+          <div class="ring-pct" style="color:${cat.color};">${st.pct}%</div>
+        </div>
+        <div class="ring-name">${cat.short}</div>
+        <div class="ring-sub">${st.done}/${st.total} steps</div>
+      </div>`;
+  }).join("");
+  document.querySelectorAll("[data-filter-cat]").forEach(el => {
+    el.addEventListener("click", () => {
+      activeFilter = el.dataset.filterCat;
+      switchView("skills");
+    });
+  });
+
+  // Quick Preview of Selected Day
+  const day = APP_DATA.schedule[selectedDate];
+  document.getElementById("quickDayHeading").textContent = `${fmtDate(selectedDate)} · ${day.title}`;
+  document.getElementById("quickDaySub").textContent = `${day.phase} — click any step to mark it complete everywhere.`;
+  document.getElementById("jumpTodayBtn").textContent = `Open ${fmtShortDay(selectedDate)} Roadmap →`;
+
+  const previewEl = document.getElementById("todayPreviewList");
+  if (!day.tasks.length) {
+    previewEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">Rest / buffer day! Review any unchecked steps in the Skill Tree or add a custom task in the Calendar.</p>`;
+  } else {
+    previewEl.innerHTML = day.tasks.map((tid, idx) => renderRoadStepHTML(tid, idx)).join("");
+    wireRoadSteps(previewEl);
+  }
+}
+
+function renderRoadStepHTML(tid, idx) {
+  const info = subInfoMap[tid];
+  const cat = catMap[info.cat];
+  const checked = isDone(tid);
+  return `
+    <div class="road-step ${checked ? "checked" : ""}" style="--step-color:${cat.color};" data-toggle-sub="${tid}">
+      <div class="road-step-top">
+        <span class="road-slot-label" style="background:${cat.soft}; color:${cat.color};">Step ${idx + 1} · ${cat.short}</span>
+        <span style="font-size:0.71rem; color:var(--text-dim); font-family:var(--font-mono);">${esc(info.skillName)}</span>
+      </div>
+      <div class="road-main">
+        <input type="checkbox" ${checked ? "checked" : ""} aria-label="Mark task complete" />
+        <div>
+          <div class="road-text">${esc(info.text)}</div>
+          <div class="road-parent">Checkpoint: ${esc(info.cpTitle)}</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function wireRoadSteps(container) {
+  container.querySelectorAll("[data-toggle-sub]").forEach(el => {
+    el.addEventListener("click", (e) => {
+      e.preventDefault();
+      toggleSub(el.dataset.toggleSub);
+    });
+  });
+}
+
+// ============== RENDER CALENDAR ==============
+function renderCalendar() {
+  document.querySelectorAll(".month-btn").forEach(b => b.classList.toggle("active", b.dataset.month === activeMonth));
+  const [yr, mo] = activeMonth.split("-").map(Number);
+  const monthNames = ["", "January", "February", "March"];
+  document.getElementById("calMonthTitle").textContent = `${monthNames[mo]} ${yr}`;
+
+  const monthDates = allDates.filter(d => d.startsWith(activeMonth));
+  const mTasks = monthDates.flatMap(d => APP_DATA.schedule[d].tasks);
+  const mDone = mTasks.filter(id => isDone(id)).length;
+  document.getElementById("calMonthStats").textContent = `${mDone}/${mTasks.length} tasks done (${mTasks.length ? Math.round((mDone / mTasks.length) * 100) : 0}%)`;
+
+  // Align Mon=0..Sun=6
+  const firstDow = (new Date(yr, mo - 1, 1).getDay() + 6) % 7;
+  let html = "";
+  for (let i = 0; i < firstDow; i++) html += `<div class="cal-empty"></div>`;
+
+  monthDates.forEach(iso => {
+    const info = APP_DATA.schedule[iso];
+    const dayNum = Number(iso.slice(8));
+    const total = info.tasks.length;
+    const done = info.tasks.filter(id => isDone(id)).length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    const isSel = iso === selectedDate;
+    const isToday = iso === realIso;
+    const allDone = total > 0 && done === total;
+    const customLen = (state.customTasks[iso] || []).length;
+
+    const dots = info.tasks.map(id => {
+      const col = catMap[subInfoMap[id].cat].color;
+      return `<span class="cal-dot ${isDone(id) ? "done" : ""}" style="background:${col};" title="${esc(subInfoMap[id].skillName)}"></span>`;
+    }).join("");
+
+    html += `
+      <button type="button" class="cal-cell ${isSel ? "selected" : ""} ${isToday ? "today" : ""} ${allDone ? "all-done" : ""}" data-iso="${iso}">
+        <div class="cal-day-top">
+          <span class="cal-num">${dayNum}</span>
+          ${isToday ? `<span class="cal-today-tag">TODAY</span>` : allDone ? `<span class="cal-done-icon">✓</span>` : ""}
+        </div>
+        <div class="cal-dots">${dots}</div>
+        <div>
+          <div class="cal-cell-foot">${total ? `${done}/${total} steps` : "Buffer"}${customLen ? ` +${customLen}` : ""}</div>
+          <div class="cal-cell-bar"><div style="width:${pct}%;"></div></div>
+        </div>
+      </button>`;
+  });
+
+  const grid = document.getElementById("calGrid");
+  grid.innerHTML = html;
+  grid.querySelectorAll(".cal-cell").forEach(btn => {
+    btn.addEventListener("click", () => {
+      selectedDate = btn.dataset.iso;
+      renderCalendar();
+      renderDayPanel();
+    });
+  });
+
+  renderDayPanel();
+}
+
+function renderDayPanel() {
+  const info = APP_DATA.schedule[selectedDate];
+  document.getElementById("dpPhase").textContent = info.phase;
+  document.getElementById("dpDateTitle").textContent = fmtDate(selectedDate, { weekday: "short", month: "long", day: "numeric", year: "numeric" });
+  document.getElementById("dpTheme").textContent = info.title;
+
+  const tipEl = document.getElementById("dpTip");
+  if (info.tip) {
+    tipEl.style.display = "block";
+    tipEl.textContent = info.tip;
+  } else {
+    tipEl.style.display = "none";
+  }
+
+  const done = info.tasks.filter(id => isDone(id)).length;
+  document.getElementById("dpProgressLabel").textContent = `${done} / ${info.tasks.length} done`;
+
+  const tl = document.getElementById("dpTimeline");
+  if (!info.tasks.length) {
+    tl.innerHTML = `<div class="road-step"><div class="road-text" style="color:var(--text-muted);">Open review / buffer day! Catch up on unfinished steps or rest up.</div></div>`;
+  } else {
+    tl.innerHTML = info.tasks.map((tid, idx) => renderRoadStepHTML(tid, idx)).join("");
+    wireRoadSteps(tl);
+  }
+
+  // Custom tasks for this day
+  const customs = state.customTasks[selectedDate] || [];
+  const cList = document.getElementById("customTaskList");
+  cList.innerHTML = customs.map(ct => `
+    <div class="custom-task-item ${ct.done ? "done" : ""}">
+      <input type="checkbox" ${ct.done ? "checked" : ""} data-ct-toggle="${ct.id}" />
+      <span>${esc(ct.text)}</span>
+      <button class="del-mini" data-ct-del="${ct.id}" title="Delete task">×</button>
+    </div>`).join("");
+
+  cList.querySelectorAll("[data-ct-toggle]").forEach(inp => {
+    inp.addEventListener("change", () => {
+      const target = customs.find(x => x.id === inp.dataset.ctToggle);
+      if (target) target.done = !target.done;
+      saveState();
+      renderDayPanel();
+    });
+  });
+  cList.querySelectorAll("[data-ct-del]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.customTasks[selectedDate] = customs.filter(x => x.id !== btn.dataset.ctDel);
+      saveState();
+      renderCalendar();
+    });
+  });
+
+  document.getElementById("dayNoteInput").value = state.notes[selectedDate] || "";
+}
+
+// ============== RENDER SKILL TREE ==============
+function renderFilterChips() {
+  const chips = [{ id: "all", name: "All Skills", color: "var(--accent)" }, ...APP_DATA.categories.map(c => ({ id: c.id, name: c.short, color: c.color }))];
+  const el = document.getElementById("filterChips");
+  el.innerHTML = chips.map(ch => `
+    <button class="chip ${activeFilter === ch.id ? "active" : ""}" data-chip="${ch.id}">
+      <span class="dot" style="background:${ch.color};"></span>${ch.name}
+    </button>`).join("");
+  el.querySelectorAll(".chip").forEach(b => {
+    b.addEventListener("click", () => {
+      activeFilter = b.dataset.chip;
+      renderSkills();
+    });
+  });
+}
+
+function renderSkills() {
+  renderFilterChips();
+  const q = searchQuery.trim().toLowerCase();
+  const filtered = APP_DATA.skills.filter(sk => {
+    if (activeFilter !== "all" && sk.cat !== activeFilter) return false;
+    if (!q) return true;
+    if (sk.name.toLowerCase().includes(q) || sk.tag.toLowerCase().includes(q) || catMap[sk.cat].name.toLowerCase().includes(q)) return true;
+    return sk.checkpoints.some(cp => cp.title.toLowerCase().includes(q) || cp.subs.some(s => s.text.toLowerCase().includes(q)));
+  });
+
+  const grid = document.getElementById("skillsGrid");
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="card"><p style="color:var(--text-muted);">No skills or checkpoints match "${esc(searchQuery)}".</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(sk => {
+    const cat = catMap[sk.cat];
+    const st = getSkillStats(sk);
+    const collapsed = Boolean(state.collapsedSkills[sk.id]);
+
+    const cpsHtml = sk.checkpoints.map((cp, ci) => {
+      const cst = getCheckpointStats(cp);
+      const isOpen = Boolean(state.openCps[cp.id]) || Boolean(q);
+      const checkClass = cst.complete ? "done" : cst.partial ? "partial" : "";
+
+      const subsHtml = cp.subs.map(sub => {
+        const checked = isDone(sub.id);
+        const dayIso = subToDayMap[sub.id];
+        return `
+          <div class="sub-item ${checked ? "checked" : ""}" style="--cat-color:${cat.color};" data-sub-row="${sub.id}">
+            <input type="checkbox" ${checked ? "checked" : ""} aria-label="Toggle sub-checkpoint" />
+            <span class="sub-text">${esc(sub.text)}</span>
+            ${dayIso ? `<button type="button" class="sub-day-badge" data-jump-day="${dayIso}" title="View this task on the calendar">${fmtShortDay(dayIso)}</button>` : ""}
+          </div>`;
+      }).join("");
+
+      return `
+        <div class="cp-block ${cst.complete ? "done" : ""} ${isOpen ? "open" : ""}">
+          <div class="cp-header" data-cp-expand="${cp.id}">
+            <button type="button" class="cp-toggle-check ${checkClass}" data-cp-toggle="${sk.id}|${cp.id}" title="Toggle all sub-checkpoints"></button>
+            <div class="cp-title-wrap">
+              <div class="cp-title"><span>${ci + 1}.</span> ${esc(cp.title)}</div>
+              <div class="cp-mini-meta">${cst.done}/${cst.total} sub-checkpoints fulfilled${cst.complete ? " · COMPLETE" : ""}</div>
+            </div>
+            <svg class="cp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+          <div class="sub-list">${subsHtml}</div>
+        </div>`;
+    }).join("");
+
+    return `
+      <article class="skill-card ${collapsed ? "collapsed" : ""}" style="--cat-color:${cat.color};">
+        <div class="skill-head" data-skill-collapse="${sk.id}">
+          <div>
+            <span class="skill-cat-pill" style="background:${cat.soft}; color:${cat.color};">${cat.short} · ${esc(sk.tag)}</span>
+            <h3 class="skill-name">${esc(sk.name)}</h3>
+            <div class="skill-tag">${st.cpDone}/${st.cpTotal} main checkpoints done</div>
+          </div>
+          <div class="skill-prog-wrap">
+            <div class="skill-pct" style="color:${cat.color};">${st.pct}%</div>
+            <div class="skill-frac">${st.done}/${st.total}</div>
+          </div>
+        </div>
+        <div style="height:4px; background:rgba(255,255,255,0.06);">
+          <div style="height:100%; width:${st.pct}%; background:${cat.color}; transition:width 0.4s ease;"></div>
+        </div>
+        <div class="skill-body">
+          ${sk.note ? `<div class="skill-note">${esc(sk.note)}</div>` : ""}
+          ${cpsHtml}
+        </div>
+      </article>`;
+  }).join("");
+
+  // Event wiring
+  grid.querySelectorAll("[data-skill-collapse]").forEach(el => {
+    el.addEventListener("click", () => {
+      const id = el.dataset.skillCollapse;
+      state.collapsedSkills[id] = !state.collapsedSkills[id];
+      saveState();
+      renderSkills();
+    });
+  });
+
+  grid.querySelectorAll("[data-cp-toggle]").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const [sid, cid] = btn.dataset.cpToggle.split("|");
+      toggleMainCheckpoint(sid, cid);
+    });
+  });
+
+  grid.querySelectorAll("[data-cp-expand]").forEach(el => {
+    el.addEventListener("click", () => {
+      const cid = el.dataset.cpExpand;
+      state.openCps[cid] = !state.openCps[cid];
+      saveState();
+      el.closest(".cp-block").classList.toggle("open");
+    });
+  });
+
+  grid.querySelectorAll("[data-sub-row]").forEach(row => {
+    row.addEventListener("click", (e) => {
+      if (e.target.closest("[data-jump-day]")) return;
+      e.preventDefault();
+      toggleSub(row.dataset.subRow);
+    });
+  });
+
+  grid.querySelectorAll("[data-jump-day]").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const iso = btn.dataset.jumpDay;
+      selectedDate = iso;
+      activeMonth = iso.slice(0, 7);
+      switchView("calendar");
+    });
+  });
+}
+
+function renderAll() {
+  if (currentView === "overview") renderDashboard();
+  else if (currentView === "calendar") renderCalendar();
+  else if (currentView === "skills") renderSkills();
+}
+
+// ============== EVENT LISTENERS ==============
+document.querySelectorAll(".nav-tab").forEach(btn => {
+  btn.addEventListener("click", () => switchView(btn.dataset.view));
+});
+
+document.getElementById("themeSelect").addEventListener("change", e => applyTheme(e.target.value));
+document.getElementById("jumpTodayBtn").addEventListener("click", () => switchView("calendar"));
+document.getElementById("openFullCalBtn").addEventListener("click", () => switchView("calendar"));
+document.getElementById("goSkillsBtn").addEventListener("click", () => switchView("skills"));
+
+document.querySelectorAll(".month-btn").forEach(b => {
+  b.addEventListener("click", () => {
+    activeMonth = b.dataset.month;
+    if (!selectedDate.startsWith(activeMonth)) selectedDate = `${activeMonth}-01`;
+    renderCalendar();
+  });
+});
+
+document.getElementById("calJumpToday").addEventListener("click", () => {
+  selectedDate = APP_DATA.schedule[realIso] ? realIso : "2027-01-01";
+  activeMonth = selectedDate.slice(0, 7);
+  renderCalendar();
+});
+
+document.getElementById("calFirstIncomplete").addEventListener("click", () => {
+  const next = allDates.find(d => APP_DATA.schedule[d].tasks.some(t => !isDone(t)));
+  if (next) {
+    selectedDate = next;
+    activeMonth = next.slice(0, 7);
+    renderCalendar();
+    showToast(`Jumped to ${fmtShortDay(next)}`);
+  } else {
+    showToast("🎉 Every single scheduled task is completed!");
+  }
+});
+
+document.getElementById("dpPrev").addEventListener("click", () => {
+  const idx = allDates.indexOf(selectedDate);
+  if (idx > 0) {
+    selectedDate = allDates[idx - 1];
+    activeMonth = selectedDate.slice(0, 7);
+    renderCalendar();
+  }
+});
+document.getElementById("dpNext").addEventListener("click", () => {
+  const idx = allDates.indexOf(selectedDate);
+  if (idx >= 0 && idx < allDates.length - 1) {
+    selectedDate = allDates[idx + 1];
+    activeMonth = selectedDate.slice(0, 7);
+    renderCalendar();
+  }
+});
+
+function addCustomTask() {
+  const inp = document.getElementById("customTaskInput");
+  const text = inp.value.trim();
+  if (!text) return;
+  if (!state.customTasks[selectedDate]) state.customTasks[selectedDate] = [];
+  state.customTasks[selectedDate].push({ id: "ct-" + Date.now(), text, done: false });
+  inp.value = "";
+  saveState();
+  renderCalendar();
+}
+document.getElementById("addCustomTaskBtn").addEventListener("click", addCustomTask);
+document.getElementById("customTaskInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") addCustomTask();
+});
+document.getElementById("dayNoteInput").addEventListener("input", e => {
+  state.notes[selectedDate] = e.target.value;
+  saveState();
+});
+
+document.getElementById("skillSearch").addEventListener("input", e => {
+  searchQuery = e.target.value;
+  renderSkills();
+});
+
+document.getElementById("expandAllBtn").addEventListener("click", () => {
+  state.collapsedSkills = {};
+  APP_DATA.skills.forEach(s => s.checkpoints.forEach(cp => state.openCps[cp.id] = true));
+  saveState();
+  renderSkills();
+});
+document.getElementById("collapseAllBtn").addEventListener("click", () => {
+  state.openCps = {};
+  saveState();
+  renderSkills();
+});
+
+// Export / Import / Reset
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `questboard-2027-backup-${realIso}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast("Backup JSON downloaded!");
+}
+document.getElementById("quickExportBtn").addEventListener("click", exportBackup);
+document.getElementById("exportJsonBtn").addEventListener("click", exportBackup);
+
+document.getElementById("importJsonBtn").addEventListener("click", () => {
+  document.getElementById("importFileInput").click();
+});
+document.getElementById("importFileInput").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (typeof parsed !== "object" || !parsed.completed) throw new Error("Invalid");
+      state = Object.assign(defaultState(), parsed);
+      applyTheme(state.theme);
+      saveState();
+      renderAll();
+      showToast("Backup imported successfully!");
+    } catch {
+      showToast("Invalid backup JSON file.");
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = "";
+});
+
+document.getElementById("resetProgressBtn").addEventListener("click", () => {
+  if (!confirm("Reset ALL checked checkpoints, custom tasks, and day notes? This cannot be undone.")) return;
+  state = defaultState();
+  applyTheme(state.theme);
+  saveState();
+  renderAll();
+  showToast("Progress reset to fresh start.");
+});
+
+// Pomodoro Timer
+let pomoSeconds = 25 * 60;
+let pomoBase = 25 * 60;
+let pomoInterval = null;
+function updatePomoUI() {
+  const m = String(Math.floor(pomoSeconds / 60)).padStart(2, "0");
+  const s = String(pomoSeconds % 60).padStart(2, "0");
+  const str = `${m}:${s}`;
+  document.getElementById("pomoDisplay").textContent = str;
+  document.getElementById("pomoFabText").textContent = str;
+}
+document.getElementById("pomoFab").addEventListener("click", () => {
+  document.getElementById("pomoPanel").classList.toggle("open");
+});
+document.getElementById("pomoClose").addEventListener("click", () => {
+  document.getElementById("pomoPanel").classList.remove("open");
+});
+document.querySelectorAll(".pomo-modes button").forEach(b => {
+  b.addEventListener("click", () => {
+    clearInterval(pomoInterval); pomoInterval = null;
+    document.getElementById("pomoStartBtn").textContent = "Start";
+    pomoBase = Number(b.dataset.mins) * 60;
+    pomoSeconds = pomoBase;
+    updatePomoUI();
+  });
+});
+document.getElementById("pomoStartBtn").addEventListener("click", () => {
+  if (pomoInterval) {
+    clearInterval(pomoInterval); pomoInterval = null;
+    document.getElementById("pomoStartBtn").textContent = "Resume";
+  } else {
+    document.getElementById("pomoStartBtn").textContent = "Pause";
+    pomoInterval = setInterval(() => {
+      pomoSeconds--;
+      updatePomoUI();
+      if (pomoSeconds <= 0) {
+        clearInterval(pomoInterval); pomoInterval = null;
+        document.getElementById("pomoStartBtn").textContent = "Start";
+        pomoSeconds = pomoBase;
+        updatePomoUI();
+        celebrate();
+        showToast("⏱ Sprint finished! Take a short break.");
+      }
+    }, 1000);
+  }
+});
+document.getElementById("pomoResetBtn").addEventListener("click", () => {
+  clearInterval(pomoInterval); pomoInterval = null;
+  document.getElementById("pomoStartBtn").textContent = "Start";
+  pomoSeconds = pomoBase;
+  updatePomoUI();
+});
+
+// Boot
+applyTheme(state.theme);
+updatePomoUI();
+renderAll();
+</script>
+</body>
+</html>
